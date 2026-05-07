@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Receita</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+
+<!-- VLibras -->
+<div vw class="enabled">
+  <div vw-access-button class="active"></div>
+  <div vw-plugin-wrapper></div>
+</div>
+
+<script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+<script>
+  new window.VLibras.Widget('https://vlibras.gov.br/app');
+</script>
+
+
+<body>
+    <!-- Cabeçalho -->
+    <header class="cabecalho">
+        <div class="container-cabecalho">
+            <div class="cabecalho-topo">
+                <a href="index.html" class="botao-voltar-header" tabindex="0" title="Voltar para receitas">
+                    ← Voltar
+                </a>
+                <h1>🍳 Receitas Acessíveis</h1>
+            </div>
+            
+            <!-- Botões de Acessibilidade -->
+            <div class="botoes-acessibilidade">
+                <button id="btnAumentar" onclick="aumentarFonte()" tabindex="0" title="Aumentar fonte">A+</button>
+                <button id="btnDiminuir" onclick="diminuirFonte()" tabindex="0" title="Diminuir fonte">A–</button>
+                <button id="btnContraste" onclick="alternarContraste()" tabindex="0" title="Alto contraste">Alto Contraste</button>
+                <button id="btnDislexia" onclick="alternarDislexia()" tabindex="0" title="Modo disléxico">Modo Disléxico</button>
+                <button id="btnOuvir" onclick="toggleAudio()" tabindex="0" title="Ouvir receita">🔊 Ouvir</button>
+                <button id="btnPararAudio" onclick="pararAudioCompletar()" tabindex="0" title="Parar áudio" style="display: none;">⏹ Parar</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Conteúdo da Receita -->
+    <main class="conteudo-receita">
+        <article class="receita-container">
+            <h1 id="tituloReceita">Receita</h1>
+            
+            <img id="imagemReceita" src="https://via.placeholder.com/600x400?text=Receita" alt="">
+
+            <!-- Ingredientes -->
+            <section class="secao-ingredientes">
+                <h2>Ingredientes</h2>
+                <ul id="ingredientes">
+                    <li>Carregando...</li>
+                </ul>
+            </section>
+
+            <!-- Modo de Preparo -->
+            <section class="secao-preparo">
+                <h2>Modo de Preparo</h2>
+                <ol id="modoPreparo">
+                    <li>Carregando...</li>
+                </ol>
+            </section>
+
+            <!-- Botão Voltar ao Início (scroll para começo da receita) -->
+            <button onclick="voltarAoTopo()" class="botao-inicio-receita" tabindex="0" title="Voltar ao início">← Início</button>
+        </article>
+    </main>
+
+ 
+
+    <!-- Rodapé -->
+    <footer class="rodape">
+        <p>&copy; 2025 Receitas Acessíveis. Todos os direitos reservados.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

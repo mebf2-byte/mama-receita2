@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teste - LocalStorage Receitas</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+        }
+        
+        h1 {
+            color: #333;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        
+        .section {
+            margin-bottom: 30px;
+        }
+        
+        .section h2 {
+            color: #667eea;
+            font-size: 1.3em;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #667eea;
+            padding-bottom: 10px;
+        }
+        
+        .button-group {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+        
+        button {
+            padding: 12px 24px;
+            background-color: #667eea;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            min-height: 44px;
+        }
+        
+        button:hover {
+            background-color: #764ba2;
+            transform: translateY(-2px);
+        }
+        
+        button.danger {
+            background-color: #e74c3c;
+        }
+        
+        button.danger:hover {
+            background-color: #c0392b;
+        }
+        
+        button.success {
+            background-color: #27ae60;
+        }
+        
+        button.success:hover {
+            background-color: #229954;
+        }
+        
+        .output {
+            background: #f5f5f5;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            padding: 20px;
+            font-family: 'Courier New', monospace;
+            white-space: pre-wrap;
+            word-break: break-all;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+        
+        .info {
+            background: #e3f2fd;
+            border-left: 4px solid #2196f3;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+        
+        .success-msg {
+            color: #27ae60;
+            font-weight: bold;
+        }
+        
+        .error-msg {
+            color: #e74c3c;
+            font-weight: bold;
+        }
+        
+        .recipe-item {
+            background: white;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 10px;
+        }
+        
+        .recipe-item h3 {
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+        
+        .recipe-item p {
+            color: #666;
+            font-size: 0.9em;
+            margin-bottom: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🧪 Teste de LocalStorage - Receitas</h1>
+        
+        <div class="info">
+            <strong>ℹ️ Informação:</strong> Esta página permite testar o localStorage das receitas personalizadas. 
+            Os dados são salvos permanentemente no navegador.
+        </div>
+        
+        <div class="section">
+            <h2>📊 Status do LocalStorage</h2>
+            <div class="button-group">
+                <button onclick="verificarReceitas()" class="success">✓ Verificar Receitas</button>
+                <button onclick="limparTudo()" class="danger">🗑️ Limpar Tudo</button>
+                <button onclick="adicionarReceitaTeste()" class="success">➕ Adicionar Receita Teste</button>
+            </div>
+            <div class="output" id="output">Clique em "Verificar Receitas" para ver o conteúdo...</div>
+        </div>
+        
+        <div class="section">
+            <h2>📋 Receitas Salvas</h2>
+            <div id="receitasList">
+                <p style="color: #999; text-align: center;">Nenhuma receita salva ainda</p>
+            </div>
+        </div>
+        
+        <div class="section">
+            <h2>➕ Adicionar Receita de Teste</h2>
+            <div class="button-group">
+                <button onclick="adicionarReceitaDoce()" class="success">Adicionar Doce</button>
+                <button onclick="adicionarReceitaSalgada()" class="success">Adicionar Salgada</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function verificarReceitas() {
+            const receitas = JSON.parse(localStorage.getItem('receitasCustom')) || {};
+            const output = document.getElementById('output');
+            
+            if (Object.keys(receitas).length === 0) {
+                output.innerHTML = '<span class="error-msg">❌ Nenhuma receita salva no localStorage</span>';
+                return;
+            }
+            
+            output.innerHTML = '<span class="success-msg">✅ Receitas encontradas:</span>\n\n' + 
+                             JSON.stringify(receitas, null, 2);
+            
+            atualizarListaReceitas(receitas);
+        }
+        
+        function atualizarListaReceitas(receitas) {
+            const lista = document.getElementById('receitasList');
+            
+            if (Object.keys(receitas).length === 0) {
+                lista.innerHTML = '<p style="color: #999; text-align: center;">Nenhuma receita salva ainda</p>';
+                return;
+            }
+            
+            lista.innerHTML = Object.entries(receitas).map(([titulo, dados]) => `
+                <div class="recipe-item">
+                    <h3>📝 ${titulo}</h3>
+                    <p><strong>Categoria:</strong> ${dados.categoria || 'Não especificada'}</p>
+                    <p><strong>Ingredientes:</strong> ${dados.receita.ingredientes.length} itens</p>
+                    <p><strong>Modo de Preparo:</strong> ${dados.receita.modoPreparo.length} passos</p>
+                    <p><strong>Descrição:</strong> ${dados.descricao || '(vazia)'}</p>
+                    <button onclick="removerReceita('${titulo}')" class="danger" style="margin-top: 10px;">
+                        🗑️ Remover
+                    </button>
+                </div>
+            `).join('');
+        }
+        
+        function limparTudo() {
+            if (confirm('⚠️ Tem certeza que deseja limpar TODAS as receitas?')) {
+                localStorage.removeItem('receitasCustom');
+                document.getElementById('output').innerHTML = '<span class="success-msg">✅ Todos os dados foram removidos</span>';
+                document.getElementById('receitasList').innerHTML = '<p style="color: #999; text-align: center;">Nenhuma receita salva</p>';
+                console.log('🗑️ LocalStorage limpo');
+            }
+        }
+        
+        function removerReceita(titulo) {
+            if (confirm(`Remover "${titulo}"?`)) {
+                let receitas = JSON.parse(localStorage.getItem('receitasCustom')) || {};
+                delete receitas[titulo];
+                localStorage.setItem('receitasCustom', JSON.stringify(receitas));
+                console.log(`🗑️ Receita "${titulo}" removida`);
+                verificarReceitas();
+            }
+        }
+        
+        function adicionarReceitaTeste() {
+            adicionarReceitaDoce();
+        }
+        
+        function adicionarReceitaDoce() {
+            const titulo = `Bolo Teste ${Date.now()}`;
+            const receita = {
+                ingredientes: [
+                    '2 xícaras de farinha',
+                    '1 xícara de açúcar',
+                    '3 ovos',
+                    '1 xícara de leite'
+                ],
+                modoPreparo: [
+                    'Pré-aqueça o forno a 180°C',
+                    'Misture farinha e açúcar',
+                    'Adicione os ovos',
+                    'Despeje o leite e misture bem',
+                    'Asse por 30 minutos'
+                ],
+                dicas: []
+            };
+            
+            let receitas = JSON.parse(localStorage.getItem('receitasCustom')) || {};
+            receitas[titulo] = {
+                receita,
+                categoria: 'doce',
+                imagem: 'https://via.placeholder.com/300x200?text=Bolo+Teste',
+                descricao: 'Um delicioso bolo de teste'
+            };
+            
+            localStorage.setItem('receitasCustom', JSON.stringify(receitas));
+            console.log(`✅ Receita doce adicionada: ${titulo}`);
+            alert(`✅ Receita adicionada com sucesso: ${titulo}`);
+            verificarReceitas();
+        }
+        
+        function adicionarReceitaSalgada() {
+            const titulo = `Salgado Teste ${Date.now()}`;
+            const receita = {
+                ingredientes: [
+                    '2 xícaras de farinha',
+                    '500g de frango',
+                    '1 cebola',
+                    'Sal e tempero'
+                ],
+                modoPreparo: [
+                    'Cozinhe o frango com cebola',
+                    'Prepare a massa com farinha e água',
+                    'Recheie a massa com frango',
+                    'Frite até dourar',
+                    'Sirva quente'
+                ],
+                dicas: []
+            };
+            
+            let receitas = JSON.parse(localStorage.getItem('receitasCustom')) || {};
+            receitas[titulo] = {
+                receita,
+                categoria: 'salgada',
+                imagem: 'https://via.placeholder.com/300x200?text=Salgado+Teste',
+                descricao: 'Um salgado delicioso para aperitivo'
+            };
+            
+            localStorage.setItem('receitasCustom', JSON.stringify(receitas));
+            console.log(`✅ Receita salgada adicionada: ${titulo}`);
+            alert(`✅ Receita adicionada com sucesso: ${titulo}`);
+            verificarReceitas();
+        }
+        
+        // Verificar ao carregar a página
+        window.addEventListener('load', () => {
+            verificarReceitas();
+        });
+    </script>
+</body>
+</html>

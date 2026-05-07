@@ -1,0 +1,404 @@
+/* ==================== AVATAR DE LIBRAS ANIMADO ==================== */
+
+/* Animações de gestos */
+@keyframes gesto-ativo {
+    0% {
+        transform: scale(1) rotate(0deg);
+        opacity: 1;
+    }
+    50% {
+        transform: scale(1.1) rotate(5deg);
+        opacity: 1;
+    }
+    100% {
+        transform: scale(1) rotate(0deg);
+        opacity: 1;
+    }
+}
+
+@keyframes gesto-pulse {
+    0%, 100% {
+        transform: scale(1);
+        box-shadow: 0 0 0 0 rgba(0, 102, 204, 0.7);
+    }
+    50% {
+        transform: scale(1.05);
+        box-shadow: 0 0 0 10px rgba(0, 102, 204, 0);
+    }
+}
+
+@keyframes gesto-bounce {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+@keyframes gesto-shake {
+    0%, 100% {
+        transform: translateX(0);
+    }
+    25% {
+        transform: translateX(-5px);
+    }
+    75% {
+        transform: translateX(5px);
+    }
+}
+
+@keyframes gesto-spin {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes gesto-fade-in-out {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.5;
+    }
+}
+
+/* Container do Avatar */
+.avatar-libras {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.5rem;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-radius: 12px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+    min-height: 150px;
+    justify-content: center;
+    text-align: center;
+    margin: 1rem 0;
+}
+
+/* Elemento do gesto */
+.avatar-gesto-libras {
+    font-size: 4rem;
+    line-height: 1;
+    min-width: 100px;
+    min-height: 100px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 12px;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    user-select: none;
+    cursor: default;
+}
+
+.avatar-gesto-libras.gesto-ativo {
+    animation: gesto-active 0.6s ease-in-out;
+    background: rgba(255, 255, 255, 0.3);
+    box-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+}
+
+/* Info do gesto */
+.avatar-info-libras {
+    background: rgba(255, 255, 255, 0.95);
+    padding: 0.8rem 1.2rem;
+    border-radius: 8px;
+    color: #212529;
+    font-size: 0.9rem;
+    font-weight: 600;
+    min-width: 200px;
+}
+
+.gesto-descricao {
+    display: block;
+    transition: all 0.3s ease;
+}
+
+/* Alto Contraste */
+body.high-contrast .avatar-libras {
+    background: linear-gradient(135deg, #000 0%, #000 100%);
+    border: 3px solid #ffff00;
+}
+
+body.high-contrast .avatar-gesto-libras {
+    background: rgba(255, 255, 0, 0.2);
+    color: #000;
+    border: 2px solid #ffff00;
+}
+
+body.high-contrast .avatar-gesto-libras.gesto-ativo {
+    background: rgba(255, 255, 0, 0.4);
+    box-shadow: 0 0 20px rgba(255, 255, 0, 0.8);
+}
+
+body.high-contrast .avatar-info-libras {
+    background: #ffff00;
+    color: #000;
+    border: 2px solid #000;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .avatar-libras {
+        padding: 1rem;
+    }
+    
+    .avatar-gesto-libras {
+        font-size: 3rem;
+        min-width: 80px;
+        min-height: 80px;
+    }
+    
+    .avatar-info-libras {
+        font-size: 0.8rem;
+        min-width: 150px;
+        padding: 0.6rem 1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .avatar-libras {
+        padding: 0.8rem;
+    }
+    
+    .avatar-gesto-libras {
+        font-size: 2.5rem;
+        min-width: 60px;
+        min-height: 60px;
+    }
+    
+    .avatar-info-libras {
+        font-size: 0.75rem;
+        min-width: 120px;
+    }
+}
+
+/* ==================== ANIMAÇÕES ESPECÍFICAS POR GESTO ==================== */
+
+/* Gestos com movimento vertical */
+.avatar-gesto-libras.gesto-bemvindo,
+.avatar-gesto-libras.gesto-olá,
+.avatar-gesto-libras.gesto-palmas {
+    animation: gesto-bounce 0.6s ease-in-out !important;
+}
+
+/* Gestos com rotação */
+.avatar-gesto-libras.gesto-misturar,
+.avatar-gesto-libras.gesto-mexer {
+    animation: gesto-spin 0.8s linear !important;
+}
+
+/* Gestos com tremor */
+.avatar-gesto-libras.gesto-parar,
+.avatar-gesto-libras.gesto-procurar {
+    animation: gesto-shake 0.4s ease-in-out !important;
+}
+
+/* Gestos com pulso */
+.avatar-gesto-libras.gesto-concluido,
+.avatar-gesto-libras.gesto-pronto,
+.avatar-gesto-libras.gesto-legal {
+    animation: gesto-pulse 0.8s ease-out !important;
+}
+
+/* Gestos com fade */
+.avatar-gesto-libras.gesto-voltar,
+.avatar-gesto-libras.gesto-repouso {
+    animation: gesto-fade-in-out 1s ease-in-out !important;
+}
+
+/* ==================== ESTADO DO AVATAR ==================== */
+
+.avatar-ativo {
+    opacity: 1;
+}
+
+.avatar-inativo {
+    opacity: 0.5;
+}
+
+/* Indicador de carregamento */
+.avatar-carregando::after {
+    content: '';
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    border: 3px solid rgba(255, 255, 255, 0.3);
+    border-top-color: white;
+    animation: spin 0.8s linear infinite;
+    position: absolute;
+    right: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+@keyframes spin {
+    to {
+        transform: translateY(-50%) rotate(360deg);
+    }
+}
+
+/* ==================== INTEGRAÇÃO COM CHAT ==================== */
+
+.chat-widget.com-avatar {
+    width: 400px;
+}
+
+.chat-container-avatar {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+}
+
+@media (max-width: 900px) {
+    .chat-container-avatar {
+        grid-template-columns: 1fr;
+    }
+    
+    .chat-widget.com-avatar {
+        width: 340px;
+    }
+}
+
+/* ==================== EFEITOS ESPECIAIS ==================== */
+
+/* Gesto de sucesso com confete */
+.gesto-sucesso::before {
+    content: '🎉';
+    position: absolute;
+    font-size: 2rem;
+    top: -30px;
+    animation: confete-fall 1s ease-in forwards;
+}
+
+@keyframes confete-fall {
+    to {
+        transform: translateY(60px);
+        opacity: 0;
+    }
+}
+
+/* Brilho ao gesto */
+.avatar-gesto-libras.gesto-ativo::after {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.5) 0%, transparent 70%);
+    border-radius: 12px;
+    pointer-events: none;
+}
+
+/* ==================== MODO NOTURNO ==================== */
+
+@media (prefers-color-scheme: dark) {
+    .avatar-libras {
+        background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+    }
+    
+    .avatar-gesto-libras {
+        background: rgba(255, 255, 255, 0.1);
+    }
+    
+    .avatar-info-libras {
+        background: rgba(255, 255, 255, 0.9);
+        color: #1a1a2e;
+    }
+}
+
+/* ==================== ANIMAÇÃO DE SINCRONIZAÇÃO COM ÁUDIO ==================== */
+
+.avatar-sincronizando {
+    animation: sync-pulse 0.5s ease-in-out infinite;
+}
+
+@keyframes sync-pulse {
+    0%, 100% {
+        box-shadow: 0 0 0 0 rgba(0, 102, 204, 0.7);
+    }
+    50% {
+        box-shadow: 0 0 0 10px rgba(0, 102, 204, 0);
+    }
+}
+
+/* Classe para quando avatar está falando */
+.avatar-falando .avatar-gesto-libras {
+    background: rgba(255, 255, 255, 0.3);
+    box-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+}
+
+/* ==================== CONTROLES DE AVATAR ==================== */
+
+.avatar-controles {
+    display: flex;
+    gap: 0.5rem;
+    padding: 0.8rem;
+    background: #f8f9fa;
+    border-radius: 8px;
+    margin-top: 0.5rem;
+}
+
+.avatar-btn {
+    padding: 0.4rem 0.8rem;
+    background: #0066cc;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.8rem;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.avatar-btn:hover {
+    background: #004a99;
+    transform: scale(1.05);
+}
+
+.avatar-btn:active {
+    transform: scale(0.95);
+}
+
+.avatar-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* ==================== TOOLTIP DE GESTOS ==================== */
+
+.gesto-tooltip {
+    position: absolute;
+    background: rgba(0, 0, 0, 0.9);
+    color: white;
+    padding: 0.4rem 0.8rem;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    white-space: nowrap;
+    z-index: 1000;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+}
+
+.avatar-gesto-libras:hover .gesto-tooltip {
+    opacity: 1;
+}
+
+/* ==================== COMPATIBILIDADE COM LIBRAS ==================== */
+
+/* Classe para indicar que o avatar está em modo Libras */
+.modo-libras .avatar-libras {
+    border: 2px dashed #0066cc;
+}
+
+.modo-libras .avatar-gesto-libras {
+    text-shadow: 0 0 10px rgba(0, 102, 204, 0.3);
+}

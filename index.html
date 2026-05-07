@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Site de Receitas Acessível</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+
+<body>
+
+        <!-- VLibras -->
+    <div vw class="enabled">
+        <div vw-access-button></div>
+        
+        <div vw-plugin-wrapper>
+            <div class="vw-plugin-top-wrapper"></div>
+        </div>
+    </div>
+
+    <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+
+    <script>
+        new window.VLibras.Widget('https://vlibras.gov.br/app');
+    </script>
+
+    <!-- Cabeçalho -->
+    <header class="cabecalho">
+        <div class="container-cabecalho">
+            <h1>🍳 Receitas Acessíveis</h1>
+            
+            <!-- Barra de Busca -->
+            <div class="busca" style="position:relative;">
+                <input autocomplete="off" type="text" id="inputBusca" placeholder="Buscar receita..." tabindex="0">
+                <button onclick="buscarReceita()" tabindex="0">Buscar</button>
+                <button id="btnVoltarInicio" onclick="voltarInicio()" tabindex="0" style="display:none;margin-left:8px;">← Início</button>
+                <div id="sugestoesBusca" class="busca-sugestoes" style="display:none; position: absolute; background:#fff; border:1px solid #ccc; z-index:50; max-height:200px; overflow:auto; width:280px;">
+                    <!-- sugestões dinâmicas -->
+                </div>
+            </div>
+            
+            <!-- Botões de Acessibilidade -->
+            <div class="botoes-acessibilidade">
+                <button id="btnAumentar" onclick="aumentarFonte()" tabindex="0" title="Aumentar fonte">A+</button>
+                <button id="btnDiminuir" onclick="diminuirFonte()" tabindex="0" title="Diminuir fonte">A–</button>
+                <button id="btnContraste" onclick="alternarContraste()" tabindex="0" title="Alto contraste">Alto Contraste</button>
+                <button id="btnDislexia" onclick="alternarDislexia()" tabindex="0" title="Modo disléxico">Modo Disléxico</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Conteúdo Principal -->
+    <main class="conteudo-principal">
+        
+        <!-- Avatar Libras - Seção de Apresentação -->
+        <section class="secao-avatar-home">
+            <div class="container-avatar-home">
+                <h2>Bem-vindo ao nosso site!</h2>
+                
+                    <div class="avatar-apresentacao">
+                        <div id="avatarHome" class="avatar-icon-home">👩</div>
+                        <div class="controles-audio-home">
+                            <button id="btnNarrarHome" onclick="iniciarNarracao()" tabindex="0" class="btn-narrar-home">
+                                🔊 Ouvir Apresentação
+                            </button>
+                            <button id="btnPararAudioHome" onclick="pararAudioCompletar()" tabindex="0" class="btn-parar-audio-home" style="display: none;" title="Parar e reiniciar áudio">
+                                ⏹ Parar
+                            </button>
+                        </div>
+                    </div>                <div class="controles-avatar-home">
+                    <label for="selectAvatarHome">Escolha o Avatar:</label>
+                    <select id="selectAvatarHome" onchange="mudarAvatarHome()" tabindex="0">
+                        <!-- Valores simplificados: 'female' e 'male' apenas -->
+                        <option value="female">👩 Mulher</option>
+                        <option value="male">👨 Homem</option>
+                    </select>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA - Não encontrou sua receita? -->
+        <section class="cta-adicionar-receita">
+            <div class="card-cta">
+                <h2>🤔 Não encontrou sua receita desejada aqui?</h2>
+                <p>Cole uma receita abaixo e nós a tornaremos acessível para você!</p>
+                <button onclick="abrirModalAdicionar()" tabindex="0" class="btn-cta-principal">+ Adicionar Receita</button>
+            </div>
+        </section>
+
+        <!-- Receitas Doces -->
+        <section class="secao-receitas">
+            <h2 class="titulo-secao">🍰 Receitas Doces</h2>
+            <div class="receitas-grid" id="gridDoces">
+                <article class="card-receita">
+                    <img src="imagens/pudim.jpg" alt="Foto de um pudim de leite condensado com calda de caramelo">
+                    <h3>Pudim</h3>
+                    <p>Pudim cremoso de leite condensado</p>
+                    <a href="receita.html?id=1" tabindex="0" class="btn-ver-receita">Ver Receita</a>
+                </article>
+
+                <article class="card-receita">
+                    <img src="imagens/mousselimão.jpg" alt="Foto de uma torta de limão com cobertura de merengue">
+                    <h3>Torta de Limão</h3>
+                    <p>Torta refrescante com calda de limão</p>
+                    <a href="receita.html?id=2" tabindex="0" class="btn-ver-receita">Ver Receita</a>
+                </article>
+
+                <article class="card-receita">
+                    <img src="imagens/maracujá.jpg" alt="Foto de um mousse de maracujá em taça de vidro">
+                    <h3>Mousse de Maracujá</h3>
+                    <p>Mousse leve e delicioso de maracujá</p>
+                    <a href="receita.html?id=3" tabindex="0" class="btn-ver-receita">Ver Receita</a>
+                </article>
+
+                <article class="card-receita">
+                    <img src="imagens/bolochocolate.jpg" alt="Foto de um bolo de chocolate caseiro com cobertura brilhante">
+                    <h3>Bolo de Chocolate</h3>
+                    <p>Um delicioso bolo de chocolate fácil de fazer</p>
+                    <a href="receita.html?id=4" tabindex="0" class="btn-ver-receita">Ver Receita</a>
+                </article>
+
+                <article class="card-receita">
+                    <img src="imagens/brigadeiro.jpg" alt="Foto de brigadeiros redondos com granulado de chocolate">
+                    <h3>Brigadeiro</h3>
+                    <p>O clássico brigadeiro brasileiro</p>
+                    <a href="receita.html?id=5" tabindex="0" class="btn-ver-receita">Ver Receita</a>
+                </article>
+
+                <article class="card-receita">
+                    <img src="imagens/pavê.jpg" alt="Foto de um pavê com camadas de biscoito e creme">
+                    <h3>Pavê</h3>
+                    <p>Sobremesa gelada perfeita para festas</p>
+                    <a href="receita.html?id=6" tabindex="0" class="btn-ver-receita">Ver Receita</a>
+                </article>
+            </div>
+        </section>
+
+        <!-- Receitas Salgadas -->
+        <section class="secao-receitas">
+            <h2 class="titulo-secao">🍲 Receitas Salgadas</h2>
+            <div class="receitas-grid" id="gridSalgadas">
+                <article class="card-receita">
+                    <img src="imagens/salgado.jpg" alt="Foto de salgados variados">
+                    <h3>Salgados Diversos</h3>
+                    <p>Coxinhas, pastéis, folhados e muito mais</p>
+                    <button onclick="abrirModalSalgados()" tabindex="0" class="btn-ver-receita">Ver Receita</button>
+                </article>
+
+                <article class="card-receita">
+                    <img src="imagens/lasanha.jpg" alt="Foto de uma lasanha à bolonhesa em camadas">
+                    <h3>Lasanha</h3>
+                    <p>Lasanha à bolonhesa caseira</p>
+                    <a href="receita.html?id=8" tabindex="0" class="btn-ver-receita">Ver Receita</a>
+                </article>
+
+                <article class="card-receita">
+                    <img src="imagens/strogonoff.jpg" alt="Foto de um strogonoff cremoso com carne">
+                    <h3>Strogonoff</h3>
+                    <p>Strogonoff cremoso de carne ou frango</p>
+                    <a href="receita.html?id=9" tabindex="0" class="btn-ver-receita">Ver Receita</a>
+                </article>
+
+                
+                <article class="card-receita">
+                    <img src="imagens/panqueca.jpg" alt="Foto de panquecas empilhadas com cobertura">
+                    <h3>Panqueca</h3>
+                    <p>Panquecas salgadas ou doces</p>
+
+                    <a href="receita.html?id=11" tabindex="0" class="btn-ver-receita">Ver Receita</a>
+                </article>
+
+                <article class="card-receita">
+                    <img src="imagens/escondidinho.jpg" alt="Foto de um escondidinho de carne seca com purê de banana">
+                    <h3>Escondidinho</h3>
+                    <p>Escondidinho de carne seca clássico</p>
+                    <a href="receita.html?id=12" tabindex="0" class="btn-ver-receita">Ver Receita</a>
+                </article>
+
+                <article class="card-receita">
+                    <img src="imagens/torta2.jpg" alt="Foto de uma torta salgada com recheio de vegetais">
+                    <h3>Torta Salgada</h3>
+                    <p>Torta salgada com recheios variados</p>
+                    <a href="receita.html?id=13" tabindex="0" class="btn-ver-receita">Ver Receita</a>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <!-- Botões flutuantes: Voltar ao topo e Descer ao final -->
+    <button id="btnVoltarTopo" class="btn-voltar-topo-fixo" onclick="voltarAoTopo()" aria-label="Voltar ao topo" style="display:none;">⬆</button>
+    <button id="btnDescerFinal" class="btn-descer-final-fixo" onclick="descerAoFinal()" aria-label="Descer ao final" style="display:none;">⬇</button>
+
+    <!-- Modal - Adicionar Receita -->
+    <div id="modalAdicionar" class="modal" style="display:none;">
+        <div class="modal-conteudo">
+            <span class="fechar" onclick="fecharModalAdicionar()">&times;</span>
+            <h2>📝 Adicionar Nova Receita</h2>
+            <p>Preencha todos os campos abaixo para adicionar sua receita</p>
+            
+            <div class="form-receita">
+                <!-- Nome da Receita -->
+                <label for="novoTituloReceita"><strong>Nome da Receita:</strong></label>
+                <input type="text" id="novoTituloReceita" placeholder="Ex: Bolo de Chocolate" tabindex="0">
+                
+                <!-- Descrição Breve -->
+                <label for="novaDescricaoReceita" style="margin-top:12px;"><strong>Descrição Breve:</strong></label>
+                <input type="text" id="novaDescricaoReceita" placeholder="Ex: Um delicioso bolo de chocolate com cobertura de ganache" tabindex="0" style="margin-top:6px;">
+                
+                <!-- URL da Imagem -->
+                <label for="novoImagemReceita" style="margin-top:12px;"><strong>URL da Imagem (opcional):</strong></label>
+                <input type="url" id="novoImagemReceita" placeholder="https://exemplo.com/imagem.jpg" tabindex="0" style="margin-top:6px;">
+
+                <!-- Ingredientes -->
+                <label for="novoIngredientesReceita" style="margin-top:12px;"><strong>Ingredientes:</strong></label>
+                <textarea id="novoIngredientesReceita" placeholder="Lista cada ingrediente em uma linha&#10;Ex:&#10;2 xícaras de farinha&#10;1 xícara de açúcar&#10;3 ovos&#10;1 xícara de leite" rows="6" tabindex="0" style="margin-top:6px;"></textarea>
+                
+                <!-- Modo de Preparo -->
+                <label for="novoModoPreparo" style="margin-top:12px;"><strong>Modo de Preparo:</strong></label>
+                <textarea id="novoModoPreparo" placeholder="Descreva os passos do preparo em ordem&#10;Ex:&#10;1. Misture farinha e açúcar&#10;2. Adicione os ovos&#10;3. Coloque no forno a 180°C" rows="6" tabindex="0" style="margin-top:6px;"></textarea>
+                
+                <!-- Categoria -->
+                <div class="opcoes-categoria" style="margin-top:12px;">
+                    <label><strong>Categoria:</strong></label>
+                    <div style="margin-top:6px;">
+                        <input type="radio" name="categoria" value="doce" checked> 🍰 Doce
+                        <input type="radio" name="categoria" value="salgada" style="margin-left:16px;"> 🍟 Salgada
+                    </div>
+                </div>
+                
+                <button onclick="tornarReceitaAcessivel()" class="btn-enviar" tabindex="0" style="margin-top:16px;">✨ Adicionar Receita</button>
+            </div>
+        </div>
+    </div>
+
+ 
+
+    <!-- Modal - Salgados Diversos -->
+    <div id="modalSalgados" class="modal">
+        <div class="modal-conteudo modal-salgados">
+            <button class="btn-fechar-salgados" onclick="fecharModalSalgados()" tabindex="0" title="Fechar">&times;</button>
+            
+            <div class="salgados-header">
+                <h2>🍟 Salgados Diversos</h2>
+                <p class="salgados-descricao">Escolha um salgado para ver a receita completa</p>
+            </div>
+            
+            <div class="salgados-opcoes">
+                <!-- Coxinha -->
+                <article class="card-salgado" data-imagem="imagens/coxinha.jpg">
+                    <div class="card-salgado-imagem">
+                        <img src="imagens/coxinha.jpg" alt="Coxinha" class="salgado-img-conteudo">
+                    </div>
+                    <div class="card-salgado-info">
+                        <h3>Coxinha</h3>
+                        <p>Coxinha de frango crocante</p>
+                        <button onclick="exibirReceitaSalgado(1)" tabindex="0" class="btn-ver-salgado">Ver Receita</button>
+                    </div>
+                </article>
+
+                <!-- Pastel -->
+                <article class="card-salgado" data-imagem="imagens/pastel.jpg">
+                    <div class="card-salgado-imagem">
+                        <img src="imagens/pastel.jpg" alt="Pastel" class="salgado-img-conteudo">
+                    </div>
+                    <div class="card-salgado-info">
+                        <h3>Pastel</h3>
+                        <p>Pastel crocante com recheio de carne</p>
+                        <button onclick="exibirReceitaSalgado(2)" tabindex="0" class="btn-ver-salgado">Ver Receita</button>
+                    </div>
+                </article>
+
+                <!-- Enroladinho -->
+                <article class="card-salgado" data-imagem="imagens/enroladinho.jpg">
+                    <div class="card-salgado-imagem">
+                        <img src="imagens/enroladinho.jpg" alt="Enroladinho" class="salgado-img-conteudo">
+                    </div>
+                    <div class="card-salgado-info">
+                        <h3>Enroladinho</h3>
+                        <p>Enroladinho de presunto e queijo</p>
+                        <button onclick="exibirReceitaSalgado(3)" tabindex="0" class="btn-ver-salgado">Ver Receita</button>
+                    </div>
+                </article>
+
+                <!-- Empada -->
+                <article class="card-salgado" data-imagem="imagens/empada.jpg">
+                    <div class="card-salgado-imagem">
+                        <img src="imagens/empada.jpg" alt="Empada" class="salgado-img-conteudo">
+                    </div>
+                    <div class="card-salgado-info">
+                        <h3>Empada</h3>
+                        <p>Empada com recheio cremoso</p>
+                        <button onclick="exibirReceitaSalgado(4)" tabindex="0" class="btn-ver-salgado">Ver Receita</button>
+                    </div>
+                </article>
+
+                <!-- Quibe -->
+                <article class="card-salgado" data-imagem="imagens/quibe.jpg">
+                    <div class="card-salgado-imagem">
+                        <img src="imagens/quibi.jpg" alt="Quibe" class="salgado-img-conteudo">
+                    </div>
+                    <div class="card-salgado-info">
+                        <h3>Quibe</h3>
+                        <p>Quibe frito crocante</p>
+                        <button onclick="exibirReceitaSalgado(5)" tabindex="0" class="btn-ver-salgado">Ver Receita</button>
+                    </div>
+                </article>
+
+                <!-- Folhado -->
+                <article class="card-salgado" data-imagem="imagens/folhado.jpg">
+                    <div class="card-salgado-imagem">
+                        <img src="imagens/folhado.jpg" alt="Folhado" class="salgado-img-conteudo">
+                    </div>
+                    <div class="card-salgado-info">
+                        <h3>Folhado</h3>
+                        <p>Folhado de queijo e presunto</p>
+                        <button onclick="exibirReceitaSalgado(6)" tabindex="0" class="btn-ver-salgado">Ver Receita</button>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </div>
+
+    <!-- Rodapé -->
+    <footer class="rodape">
+        <p>&copy; 2025 Receitas Acessíveis. Todos os direitos reservados.</p>
+    </footer>
+</body>
+
+<script src="script.js"></script>
+</html>

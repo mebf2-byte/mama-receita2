@@ -1,0 +1,3452 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --font-size-base: 16px;
+    --cor-primaria: #ff6b6b;
+    --cor-secundaria: #4ecdc4;
+    --cor-texto: #333;
+    --cor-fundo: #f9f9f9;
+}
+
+
+/* Modo Alto Contraste */
+body.alto-contraste {
+    background-color: #000;
+    color: #ffff00;
+}
+
+body.alto-contraste .cabecalho,
+body.alto-contraste .rodape {
+    background-color: #000;
+    border-color: #ffff00;
+}
+
+body.alto-contraste .card-receita,
+body.alto-contraste .receita-container,
+body.alto-contraste .card-cta {
+    background-color: #000;
+    border-color: #ffff00;
+    color: #ffff00;
+}
+
+body.alto-contraste button,
+body.alto-contraste a,
+body.alto-contraste input,
+body.alto-contraste textarea,
+body.alto-contraste select {
+    background-color: #ffff00;
+    color: #000;
+    border: 2px solid #ffff00;
+}
+
+body.alto-contraste button:hover,
+body.alto-contraste a:hover,
+body.alto-contraste input:hover {
+    background-color: #000;
+    color: #ffff00;
+}
+
+body.alto-contraste .modal {
+    background-color: rgba(0, 0, 0, 0.9);
+}
+
+body.alto-contraste .modal-conteudo {
+    background-color: #000;
+    border: 3px solid #ffff00;
+}
+
+/* Modo Disléxico */
+body.modo-dislexia {
+    font-family: 'OpenDyslexic', sans-serif;
+}
+
+/* Fonte Base */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-size: var(--font-size-base);
+    color: var(--cor-texto);
+    background-color: var(--cor-fundo);
+    line-height: 1.6;
+}
+
+/* Cabeçalho */
+.cabecalho {
+    background-color: var(--cor-primaria);
+    padding: 20px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.container-cabecalho {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.cabecalho h1 {
+    color: white;
+    margin-bottom: 20px;
+    font-size: 2em;
+}
+
+/* Cabeçalho Receita */
+.cabecalho-topo {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+.botao-voltar-header {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 16px;
+    background-color: rgba(255, 255, 255, 0.2);
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: bold;
+    transition: all 0.3s ease;
+    min-height: 44px;
+    border: 2px solid transparent;
+}
+
+.botao-voltar-header:hover {
+    background-color: rgba(255, 255, 255, 0.3);
+    transform: translateX(-5px);
+}
+
+.botao-voltar-header:focus {
+    outline: 3px solid #333;
+    outline-offset: 2px;
+}
+
+/* Barra de Busca */
+.busca {
+    margin-bottom: 20px;
+    display: flex;
+    gap: 10px;
+}
+
+.busca input {
+    flex: 1;
+    padding: 12px;
+    border: 2px solid white;
+    border-radius: 5px;
+    font-size: 1em;
+}
+
+.busca button {
+    padding: 12px 20px;
+    background-color: var(--cor-secundaria);
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    min-height: 48px;
+}
+
+.busca button:hover {
+    background-color: #39b3aa;
+}
+
+/* Botões de Acessibilidade */
+.botoes-acessibilidade {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.botoes-acessibilidade button {
+    padding: 12px 16px;
+    background-color: var(--cor-secundaria);
+    color: white;
+    border: 2px solid white;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 0.95em;
+    min-height: 48px;
+    min-width: 48px;
+    transition: all 0.3s ease;
+}
+
+.botoes-acessibilidade button:hover,
+.botoes-acessibilidade button:focus {
+    background-color: #39b3aa;
+    outline: 3px solid #333;
+    outline-offset: 2px;
+}
+
+/* Controles de Áudio */
+.controles-audio-home {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+.btn-narrar-home,
+.btn-parar-audio-home,
+#btnOuvir,
+#btnPararAudio {
+    padding: calc(var(--font-size-base) * 0.6) calc(var(--font-size-base) * 1);
+    background-color: var(--cor-primaria);
+    color: white;
+    border: 2px solid white;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: calc(var(--font-size-base) * 0.9);
+    min-height: calc(var(--font-size-base) * 2.5);
+    transition: all 0.3s ease;
+    font-family: inherit;
+}
+
+.btn-narrar-home:hover,
+.btn-narrar-home:focus,
+.btn-parar-audio-home:hover,
+.btn-parar-audio-home:focus,
+#btnOuvir:hover,
+#btnOuvir:focus,
+#btnPararAudio:hover,
+#btnPararAudio:focus {
+    background-color: #ff5555;
+    outline: 3px solid #333;
+    outline-offset: 2px;
+    transform: scale(1.05);
+}
+
+.audio-tocando {
+    background-color: #ff8787 !important;
+    animation: pulse 1s infinite;
+}
+
+/* Alto Contraste - Botões de Áudio */
+body.alto-contraste .btn-narrar-home,
+body.alto-contraste .btn-parar-audio-home,
+body.alto-contraste #btnOuvir,
+body.alto-contraste #btnPararAudio {
+    background-color: #ffff00;
+    color: #000;
+    border: 3px solid #000;
+    font-weight: bold;
+}
+
+body.alto-contraste .btn-narrar-home:hover,
+body.alto-contraste .btn-narrar-home:focus,
+body.alto-contraste .btn-parar-audio-home:hover,
+body.alto-contraste .btn-parar-audio-home:focus,
+body.alto-contraste #btnOuvir:hover,
+body.alto-contraste #btnOuvir:focus,
+body.alto-contraste #btnPararAudio:hover,
+body.alto-contraste #btnPararAudio:focus {
+    background-color: #000;
+    color: #ffff00;
+    transform: scale(1.1);
+}
+
+body.alto-contraste .audio-tocando {
+    background-color: #ffff00 !important;
+    color: #000 !important;
+    border: 3px solid #000 !important;
+    animation: pulse 0.8s infinite;
+}
+
+/* Modo Disléxico - Fonte */
+body.modo-dislexia .btn-narrar-home,
+body.modo-dislexia .btn-parar-audio-home,
+body.modo-dislexia #btnOuvir,
+body.modo-dislexia #btnPararAudio {
+    font-family: 'OpenDyslexic', sans-serif;
+    letter-spacing: 0.05em;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.8;
+    }
+}
+
+/* Conteúdo Principal */
+.conteudo-principal {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+/* CTA - Adicionar Receita */
+.cta-adicionar-receita {
+    margin-bottom: 50px;
+}
+
+.card-cta {
+    background: linear-gradient(135deg, var(--cor-primaria), var(--cor-secundaria));
+    color: white;
+    padding: 40px;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+}
+
+.card-cta h2 {
+    margin-bottom: 15px;
+    font-size: 1.8em;
+}
+
+.card-cta p {
+    margin-bottom: 20px;
+    font-size: 1.1em;
+    line-height: 1.8;
+}
+
+.btn-cta-principal {
+    background-color: white;
+    color: var(--cor-primaria);
+    border: none;
+    padding: 15px 30px;
+    font-size: 1.1em;
+    font-weight: bold;
+    border-radius: 8px;
+    cursor: pointer;
+    min-height: 48px;
+    transition: all 0.3s ease;
+}
+
+.btn-cta-principal:hover,
+.btn-cta-principal:focus {
+    transform: scale(1.05);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+
+/* Seção de Receitas */
+.secao-receitas {
+    margin-bottom: 60px;
+}
+
+.titulo-secao {
+    color: var(--cor-primaria);
+    font-size: 2em;
+    margin-bottom: 30px;
+    padding-bottom: 15px;
+    border-bottom: 4px solid var(--cor-secundaria);
+}
+
+/* Grid de Receitas */
+.receitas-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+    margin-bottom: 40px;
+}
+
+/* Card de Receita */
+.card-receita {
+    background-color: white;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+}
+
+.card-receita:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+}
+
+.card-receita.card-receita-custom {
+    border: 3px solid var(--cor-secundaria);
+}
+
+.badge-custom {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background-color: var(--cor-secundaria);
+    color: white;
+    padding: 8px 12px;
+    border-radius: 20px;
+    font-size: 0.85em;
+    font-weight: bold;
+    z-index: 10;
+}
+
+/* Enquadramento de Imagens */
+.card-receita img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    object-position: center 20%;
+    display: block;
+}
+
+/* Quando um card estiver em foco único após busca, ajustar enquadramento sem cortar a imagem */
+.card-single-focused {
+    grid-column: 1 / -1;
+    max-width: 900px;
+    margin: 0 auto 30px;
+}
+.card-single-focused img {
+    height: auto;
+    max-height: 420px;
+    object-fit: contain;
+    object-position: center;
+}
+
+/* Sugestões - item ativo */
+#sugestoesBusca li.active {
+    background-color: #f0f8ff;
+    outline: none;
+}
+
+/* Botão fixo voltar ao topo */
+.btn-voltar-topo-fixo {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    z-index: 2000;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background-color: var(--cor-primaria);
+    color: #fff;
+    border: none;
+    cursor: pointer;
+    font-size: 1.2em;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 6px 16px rgba(0,0,0,0.2);
+}
+.btn-voltar-topo-fixo:hover,
+.btn-voltar-topo-fixo:focus {
+    transform: translateY(-3px);
+    outline: 3px solid #fff;
+}
+
+.btn-descer-final-fixo {
+    position: fixed;
+    right: 20px;
+    bottom: 80px;
+    z-index: 2000;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background-color: var(--cor-primaria);
+    color: #fff;
+    border: none;
+    cursor: pointer;
+    font-size: 1.2em;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 6px 16px rgba(0,0,0,0.2);
+}
+.btn-descer-final-fixo:hover,
+.btn-descer-final-fixo:focus {
+    transform: translateY(3px);
+    outline: 3px solid #fff;
+}
+
+/* Ajuste específico para receitas que precisam aparecer mais para cima */
+/* Torta de Limão (id=2) */
+.card-receita:nth-child(2) img {
+    object-position: center 35%;
+}
+
+/* Mousse de Maracujá (id=3) */
+.card-receita:nth-child(3) img {
+    object-position: center 45%;
+}
+
+/* Brigadeiro (id=5) */
+.card-receita:nth-child(5) img {
+    object-position: center 40%;
+}
+
+/* Lasanha (id=8) */
+.card-receita:nth-child(8) img {
+    object-position: center 40%;
+}
+
+/* Panqueca (id=11) */
+.card-receita:nth-child(11) img {
+    object-position: center 40%;
+}
+
+/* Escondidinho (id=12) */
+.card-receita:nth-child(12) img {
+    object-position: center 40%;
+}
+
+/* Torta Salgada (id=13) */
+.card-receita:nth-child(13) img {
+    object-position: center 30%;
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+    .card-receita img {
+        height: 200px;
+        object-position: center 20%;
+    }
+    
+    .card-receita:nth-child(2) img {
+        object-position: center 35%;
+    }
+    
+    .card-receita:nth-child(3) img {
+        object-position: center -5%;
+    }
+    
+    .card-receita:nth-child(5) img {
+        object-position: center -5%;
+    }
+    
+    .card-receita:nth-child(8) img {
+        object-position: center -5%;
+    }
+    
+    .card-receita:nth-child(11) img {
+        object-position: center -5%;
+    }
+    
+    .card-receita:nth-child(12) img {
+        object-position: center 5%;
+    }
+    
+    .card-receita:nth-child(13) img {
+        object-position: center 30%;
+    }
+}
+
+@media (max-width: 480px) {
+    .card-receita img {
+        height: 180px;
+        object-position: center 20%;
+    }
+    
+    .card-receita:nth-child(2) img {
+        object-position: center 35%;
+    }
+    
+    .card-receita:nth-child(3) img {
+        object-position: center -5%;
+    }
+    
+    .card-receita:nth-child(5) img {
+        object-position: center -5%;
+    }
+    
+    .card-receita:nth-child(8) img {
+        object-position: center -5%;
+    }
+    
+    .card-receita:nth-child(11) img {
+        object-position: center -5%;
+    }
+    
+    .card-receita:nth-child(12) img {
+        object-position: center 5%;
+    }
+    
+    .card-receita:nth-child(13) img {
+        object-position: center 30%;
+    }
+}
+
+.card-receita h2,
+.card-receita h3 {
+    padding: 15px 15px 5px;
+    color: var(--cor-primaria);
+    font-size: 1.3em;
+}
+
+.card-receita p {
+    padding: 0 15px;
+    color: #666;
+    flex-grow: 1;
+}
+
+.card-receita a,
+.btn-ver-receita {
+    display: inline-block;
+    margin: 15px;
+    padding: 12px 20px;
+    background-color: var(--cor-primaria);
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: bold;
+    text-align: center;
+    min-height: 48px;
+    line-height: 24px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: none;
+}
+
+.card-receita a:hover,
+.card-receita a:focus,
+.btn-ver-receita:hover {
+    background-color: #ff5252;
+    outline: 3px solid #333;
+    outline-offset: 2px;
+}
+
+/* Vídeo Container */
+.video-container {
+    background-color: white;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+.card-video {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.player-avatar {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    align-items: center;
+}
+
+.player-avatar video {
+    width: 100%;
+    max-height: 400px;
+    border-radius: 10px;
+    background-color: #000;
+}
+
+.avatar-display {
+    text-align: center;
+    padding: 20px;
+    background-color: var(--cor-fundo);
+    border-radius: 10px;
+}
+
+.avatar-display img {
+    width: 150px;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 10px;
+    margin-bottom: 15px;
+}
+
+.legendas {
+    background-color: #000;
+    color: #fff;
+    padding: 20px;
+    border-radius: 8px;
+    min-height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+}
+
+.legendas.pequeno {
+    font-size: 0.9em;
+}
+
+.legendas.medio {
+    font-size: 1.1em;
+}
+
+.legendas.grande {
+    font-size: 1.4em;
+    min-height: 120px;
+}
+
+/* Controles de Vídeo */
+.controles-video {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    padding: 20px;
+    background-color: var(--cor-fundo);
+    border-radius: 10px;
+}
+
+.grupo-controle {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.grupo-controle label {
+    font-weight: bold;
+    color: var(--cor-primaria);
+}
+
+.grupo-controle select {
+    padding: 10px;
+    border: 2px solid var(--cor-secundaria);
+    border-radius: 5px;
+    font-size: 1em;
+    cursor: pointer;
+    min-height: 44px;
+}
+
+.info-video {
+    padding: 20px;
+    background-color: #e8f9f8;
+    border-left: 5px solid var(--cor-secundaria);
+    border-radius: 5px;
+}
+
+.info-video h3 {
+    color: var(--cor-primaria);
+    margin-bottom: 10px;
+}
+
+/* Modal */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.5);
+    align-items: center;
+    justify-content: center;
+}
+
+.modal-conteudo {
+    background-color: white;
+    padding: 30px;
+    border: 2px solid var(--cor-primaria);
+    border-radius: 10px;
+    max-width: 600px;
+    width: 90%;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+}
+
+.modal-conteudo h2 {
+    color: var(--cor-primaria);
+    margin-bottom: 15px;
+}
+
+.fechar {
+    color: var(--cor-primaria);
+    float: right;
+    font-size: 2em;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.fechar:hover,
+.fechar:focus {
+    color: #ff5252;
+}
+
+/* Formulário de Receita */
+.form-receita {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.form-receita input[type="text"],
+.form-receita textarea {
+    padding: 12px;
+    border: 2px solid var(--cor-secundaria);
+    border-radius: 5px;
+    font-size: 1em;
+    font-family: inherit;
+}
+
+.form-receita textarea {
+    resize: vertical;
+    min-height: 200px;
+}
+
+.opcoes-categoria {
+    display: flex;
+    gap: 20px;
+    padding: 15px;
+    background-color: var(--cor-fundo);
+    border-radius: 5px;
+}
+
+.opcoes-categoria input[type="radio"] {
+    cursor: pointer;
+}
+
+.btn-enviar {
+    background-color: var(--cor-primaria);
+    color: white;
+    border: none;
+    padding: 15px;
+    border-radius: 5px;
+    font-size: 1.1em;
+    font-weight: bold;
+    cursor: pointer;
+    min-height: 48px;
+    transition: all 0.3s ease;
+}
+
+.btn-enviar:hover,
+.btn-enviar:focus {
+    background-color: #ff5252;
+    transform: scale(1.02);
+}
+
+/* Modal Receita Customizada */
+.modal-recipe-view {
+    position: fixed;
+    z-index: 2000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal-receita-custom {
+    background-color: white;
+    padding: 40px;
+    border-radius: 10px;
+    max-width: 700px;
+    width: 90%;
+    max-height: 85vh;
+    overflow-y: auto;
+    position: relative;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+}
+
+.fechar-modal {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    font-size: 2em;
+    cursor: pointer;
+    color: var(--cor-primaria);
+    font-weight: bold;
+}
+
+.fechar-modal:hover {
+    color: #ff5252;
+}
+
+.modal-receita-custom h1 {
+    color: var(--cor-primaria);
+    margin-bottom: 15px;
+}
+
+.secao-dicas {
+    background-color: #fff3cd;
+    padding: 20px;
+    border-radius: 8px;
+    margin-top: 20px;
+}
+
+.secao-dicas h2 {
+    color: #856404;
+}
+
+/* Rodapé */
+.rodape {
+    background-color: var(--cor-primaria);
+    color: white;
+    text-align: center;
+    padding: 30px;
+    margin-top: 50px;
+}
+
+/* Avatar Libras */
+.secao-avatar-libras {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    padding: 40px;
+    border-radius: 15px;
+    margin: 40px 0;
+    color: white;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+}
+
+.secao-avatar-libras h2 {
+    color: white;
+    margin-bottom: 20px;
+    font-size: 1.5em;
+}
+
+.container-avatar {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    align-items: center;
+}
+
+.avatar-libras-display {
+    background-color: rgba(255, 255, 255, 0.1);
+    padding: 30px;
+    border-radius: 10px;
+    text-align: center;
+    backdrop-filter: blur(10px);
+}
+
+.avatar-icon {
+    font-size: 80px;
+    margin-bottom: 20px;
+    animation: wave 0.5s ease-in-out;
+}
+
+.avatar-icon.animando {
+    animation: wave 0.5s ease-in-out infinite;
+}
+
+@keyframes wave {
+    0%, 100% { transform: rotate(0deg); }
+    25% { transform: rotate(-10deg); }
+    75% { transform: rotate(10deg); }
+}
+
+.text-avatar {
+    color: white;
+    font-size: 1.1em;
+    line-height: 1.6;
+    font-weight: bold;
+}
+
+.controles-libras {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.controles-libras label {
+    font-weight: bold;
+    font-size: 1.1em;
+}
+
+.controles-libras select {
+    padding: 12px;
+    border: 2px solid white;
+    border-radius: 8px;
+    font-size: 1em;
+    cursor: pointer;
+    background-color: white;
+    color: #333;
+    min-height: 44px;
+}
+
+.info-libras {
+    grid-column: 1 / -1;
+    text-align: center;
+    font-size: 0.95em;
+    margin-top: 20px;
+    opacity: 0.9;
+}
+
+/* Estados de áudio */
+.audio-tocando {
+    background-color: #ff9800 !important;
+    animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.7; }
+}
+
+/* Responsividade Avatar Libras */
+@media (max-width: 768px) {
+    .container-avatar {
+        grid-template-columns: 1fr;
+    }
+    
+    .avatar-icon {
+        font-size: 60px;
+    }
+    
+    .secao-avatar-libras {
+        padding: 20px;
+    }
+}
+
+/* Painel de Libras */
+#painelLibras {
+    display: none;
+    margin-top: 30px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-radius: 15px;
+    padding: 20px;
+    color: white;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    animation: slideDown 0.3s ease-in-out;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.conteudo-libras {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    align-items: flex-start;
+}
+
+.video-libras-placeholder {
+    background-color: rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    padding: 40px 20px;
+    text-align: center;
+    backdrop-filter: blur(10px);
+    border: 2px dashed rgba(255, 255, 255, 0.3);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 250px;
+}
+
+.avatar-libras-grande {
+    font-size: 80px;
+    margin-bottom: 15px;
+    animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+.label-libras {
+    color: rgba(255, 255, 255, 0.9);
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+.instrucoes-libras,
+.transcricao-libras {
+    display: none;
+}
+
+.instrucoes-libras {
+    display: block;
+    grid-column: 1 / -1;
+    background-color: rgba(255, 255, 255, 0.1);
+    padding: 20px;
+    border-radius: 10px;
+    margin-top: 15px;
+}
+
+.instrucoes-libras h3 {
+    margin-bottom: 10px;
+    font-size: 1.2em;
+    color: #ffd700;
+}
+
+.instrucoes-libras p {
+    margin-bottom: 10px;
+    line-height: 1.6;
+    font-size: 0.95em;
+}
+
+.nota-libras {
+    background-color: rgba(255, 215, 0, 0.1);
+    padding: 10px;
+    border-left: 3px solid #ffd700;
+    border-radius: 5px;
+}
+
+.transcricao-libras {
+    display: block;
+    grid-column: 1 / -1;
+    background-color: rgba(255, 255, 255, 0.05);
+    padding: 15px;
+    border-radius: 10px;
+    margin-top: 15px;
+}
+
+.transcricao-libras h4 {
+    color: #ffd700;
+    margin-bottom: 12px;
+    font-size: 1em;
+}
+
+.texto-libras-display {
+    max-height: 180px;
+    overflow-y: auto;
+    background-color: rgba(0, 0, 0, 0.2);
+    padding: 12px;
+    border-radius: 8px;
+    font-size: 0.9em;
+    line-height: 1.5;
+}
+
+.texto-libras-display p {
+    margin-bottom: 8px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.texto-libras-display p:last-child {
+    border-bottom: none;
+}
+
+/* Alto Contraste - Painel Libras */
+body.alto-contraste #painelLibras {
+    background: #000;
+    border: 3px solid #ffff00;
+    color: #ffff00;
+}
+
+body.alto-contraste .video-libras-placeholder {
+    background-color: rgba(255, 255, 0, 0.05);
+    border-color: #ffff00;
+}
+
+body.alto-contraste .avatar-libras-grande {
+    color: #ffff00;
+}
+
+body.alto-contraste .label-libras {
+    color: #ffff00;
+}
+
+body.alto-contraste .instrucoes-libras {
+    background-color: rgba(255, 255, 0, 0.1);
+}
+
+body.alto-contraste .instrucoes-libras h3 {
+    color: #ffff00;
+}
+
+body.alto-contraste .nota-libras {
+    background-color: rgba(255, 255, 0, 0.15);
+    border-left-color: #ffff00;
+}
+
+body.alto-contraste .transcricao-libras {
+    background-color: rgba(255, 255, 0, 0.05);
+}
+
+body.alto-contraste .transcricao-libras h4 {
+    color: #ffff00;
+}
+
+body.alto-contraste .texto-libras-display {
+    background-color: rgba(255, 255, 0, 0.1);
+    border: 2px solid #ffff00;
+}
+
+body.alto-contraste .texto-libras-display p {
+    border-bottom-color: #ffff00;
+    color: #ffff00;
+}
+
+/* Responsividade - Painel Libras */
+@media (max-width: 768px) {
+    .conteudo-libras {
+        grid-template-columns: 1fr;
+    }
+    
+    .video-libras-placeholder {
+        min-height: 200px;
+    }
+    
+    .avatar-libras-grande {
+        font-size: 60px;
+    }
+    
+    .texto-libras-display {
+        max-height: 150px;
+    }
+}
+
+body.alto-contraste .secao-avatar-libras {
+    background-color: #000;
+    border: 3px solid #ffff00;
+    color: #ffff00;
+}
+
+body.alto-contraste .avatar-libras-display {
+    background-color: rgba(255, 255, 0, 0.1);
+    border: 2px solid #ffff00;
+}
+
+body.alto-contraste .controles-libras select {
+    background-color: #ffff00;
+    color: #000;
+    border-color: #ffff00;
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+    .container-cabecalho {
+        padding: 0 10px;
+    }
+
+    .cabecalho h1 {
+        font-size: 1.5em;
+    }
+
+    .busca {
+        flex-direction: column;
+    }
+
+    .botoes-acessibilidade {
+        justify-content: space-between;
+    }
+
+    .receitas-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .player-avatar {
+        grid-template-columns: 1fr;
+    }
+
+    .controles-video {
+        grid-template-columns: 1fr;
+    }
+
+    .card-cta {
+        padding: 25px;
+    }
+
+    .card-cta h2 {
+        font-size: 1.4em;
+    }
+    
+    .botoes-receita-modal {
+        flex-direction: column;
+    }
+    
+    .btn-receita-acao {
+        width: 100%;
+        min-width: unset;
+    }
+    
+    .salgado-imagem-container {
+        height: 220px;
+    }
+    
+    .salgados-opcoes {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Modal Salgados */
+.modal-salgados {
+    max-width: 1000px;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.salgados-header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 25px;
+    border-radius: 10px 10px 0 0;
+    margin: -30px -30px 20px -30px;
+    text-align: center;
+}
+
+.salgados-header h2 {
+    margin: 0 0 10px 0;
+    font-size: 1.8em;
+}
+
+.salgados-descricao {
+    margin: 0;
+    font-size: 1.05em;
+    opacity: 0.95;
+}
+
+.btn-fechar-salgados {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    font-size: 2em;
+    color: var(--cor-primaria);
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+    transition: all 0.3s ease;
+    padding: 5px;
+}
+
+.btn-fechar-salgados:hover,
+.btn-fechar-salgados:focus {
+    color: #ff5252;
+    transform: scale(1.2);
+    outline: 2px solid var(--cor-primaria);
+}
+
+.salgados-opcoes {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+    margin: 20px 0;
+}
+
+.card-salgado {
+    background-color: white;
+    border: 2px solid #e0e0e0;
+    border-radius: 10px;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.card-salgado:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 8px 20px rgba(102, 126, 234, 0.25);
+    border-color: #667eea;
+}
+
+.card-salgado-imagem {
+    width: 100%;
+    height: 200px;
+    background-color: #f5f5f5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.salgado-img-conteudo {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
+    padding: 10px;
+}
+
+.card-salgado-info {
+    padding: 20px;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.card-salgado h3 {
+    color: #667eea;
+    margin: 0 0 8px 0;
+    font-size: 1.2em;
+}
+
+.card-salgado p {
+    color: #666;
+    margin: 0 0 15px 0;
+    flex-grow: 1;
+    font-size: 0.95em;
+    line-height: 1.5;
+}
+
+.btn-ver-salgado {
+    padding: 10px 20px;
+    background-color: #667eea;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: all 0.3s ease;
+    min-height: 44px;
+    align-self: flex-start;
+}
+
+.btn-ver-salgado:hover,
+.btn-ver-salgado:focus {
+    background-color: #764ba2;
+    transform: translateY(-2px);
+    outline: 2px solid white;
+    outline-offset: 2px;
+}
+
+/* Alto Contraste */
+body.alto-contraste .salgados-header {
+    background-color: #000;
+    border: 3px solid #ffff00;
+    color: #ffff00;
+}
+
+body.alto-contraste .card-salgado {
+    background-color: #000;
+    border: 2px solid #ffff00;
+}
+
+body.alto-contraste .card-salgado-imagem {
+    background-color: rgba(255, 255, 0, 0.1);
+}
+
+body.alto-contraste .card-salgado h3,
+body.alto-contraste .card-salgado p {
+    color: #ffff00;
+}
+
+body.alto-contraste .btn-ver-salgado {
+    background-color: #ffff00;
+    color: #000;
+}
+
+body.alto-contraste .btn-ver-salgado:hover,
+body.alto-contraste .btn-ver-salgado:focus {
+    background-color: #000;
+    color: #ffff00;
+    border: 2px solid #ffff00;
+}
+
+body.alto-contraste .btn-fechar-salgados {
+    color: #ffff00;
+}
+
+body.alto-contraste .btn-fechar-salgados:hover {
+    color: #ffff00;
+    background-color: rgba(255, 255, 0, 0.2);
+}
+
+.btn-ouvir-receita {
+    margin-top: 20px;
+    padding: 12px 24px;
+    background-color: var(--cor-primaria);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 1em;
+    transition: background-color 0.3s ease;
+    min-height: 44px;
+}
+
+.btn-ouvir-receita:hover {
+    background-color: var(--cor-secundaria);
+}
+
+.btn-ouvir-receita:focus {
+    outline: 3px solid #ffff00;
+    outline-offset: 2px;
+}
+
+.botoes-receita-modal {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    margin-top: 30px;
+    flex-wrap: wrap;
+}
+
+.botoes-salgado-modal {
+    background-color: #f5f5f5;
+    padding: 20px;
+    border-radius: 10px;
+    margin-left: -30px;
+    margin-right: -30px;
+    margin-bottom: -30px;
+}
+
+.btn-receita-acao {
+    padding: 12px 24px;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 1em;
+    transition: all 0.3s ease;
+    min-height: 44px;
+    flex: 1;
+    min-width: 140px;
+}
+
+.btn-ouvir {
+    background-color: var(--cor-primaria);
+}
+
+.btn-ouvir:hover,
+.btn-ouvir:focus {
+    background-color: #ff5252;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(255, 107, 107, 0.3);
+    outline: 2px solid white;
+    outline-offset: 2px;
+}
+
+.btn-reiniciar {
+    background-color: var(--cor-secundaria);
+}
+
+.btn-reiniciar:hover,
+.btn-reiniciar:focus {
+    background-color: #39b3aa;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(78, 205, 196, 0.3);
+    outline: 2px solid white;
+    outline-offset: 2px;
+}
+
+.btn-inicio {
+    background-color: #667eea;
+}
+
+.btn-inicio:hover,
+.btn-inicio:focus {
+    background-color: #764ba2;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+    outline: 2px solid white;
+    outline-offset: 2px;
+}
+
+.btn-fechar {
+    background-color: #999;
+}
+
+.btn-fechar:hover,
+.btn-fechar:focus {
+    background-color: #666;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    outline: 2px solid white;
+    outline-offset: 2px;
+}
+
+.btn-fechar-receita {
+    padding: 12px 24px;
+    background-color: #999;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 1em;
+    transition: background-color 0.3s ease;
+    min-height: 44px;
+}
+
+.btn-fechar-receita:hover {
+    background-color: #666;
+}
+
+.btn-fechar-receita:focus {
+    outline: 3px solid #ffff00;
+    outline-offset: 2px;
+}
+
+/* Container de Imagem de Salgado */
+.salgado-imagem-container {
+    width: 100%;
+    height: 280px;
+    background-color: #f5f5f5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    margin-bottom: 25px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.salgado-imagem-receita {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
+}
+
+/* Container de Imagem de Receita Personalizada */
+.receita-custom-imagem-container {
+    width: 100%;
+    height: 280px;
+    background-color: #f5f5f5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    margin-bottom: 25px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.receita-custom-imagem {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
+}
+
+/* Botões de Receitas Personalizadas */
+.botoes-custom-modal {
+    background-color: #f5f5f5;
+    padding: 20px;
+    border-radius: 10px;
+    margin-left: -30px;
+    margin-right: -30px;
+    margin-bottom: -30px;
+}
+
+.btn-remover {
+    background-color: #e74c3c;
+}
+
+.btn-remover:hover,
+.btn-remover:focus {
+    background-color: #c0392b;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(231, 76, 60, 0.3);
+    outline: 2px solid white;
+    outline-offset: 2px;
+}
+
+/* Alto Contraste - Receitas Personalizadas */
+body.alto-contraste .receita-custom-imagem-container {
+    background-color: rgba(255, 255, 0, 0.05);
+    border: 2px solid #ffff00;
+}
+
+body.alto-contraste .botoes-custom-modal {
+    background-color: rgba(255, 255, 0, 0.1);
+    border: 2px solid #ffff00;
+}
+
+body.alto-contraste .btn-remover {
+    background-color: #ffff00;
+    color: #000;
+    border: 2px solid #000;
+}
+
+body.alto-contraste .btn-remover:hover,
+body.alto-contraste .btn-remover:focus {
+    background-color: #000;
+    color: #ffff00;
+    border: 2px solid #ffff00;
+}
+
+/* Alto Contraste - Botões de Salgado */
+body.alto-contraste .botoes-salgado-modal {
+    background-color: rgba(255, 255, 0, 0.1);
+    border: 2px solid #ffff00;
+}
+
+body.alto-contraste .btn-ouvir,
+body.alto-contraste .btn-reiniciar,
+body.alto-contraste .btn-inicio,
+body.alto-contraste .btn-fechar {
+    background-color: #ffff00;
+    color: #000;
+    border: 2px solid #000;
+}
+
+body.alto-contraste .btn-ouvir:hover,
+body.alto-contraste .btn-ouvir:focus,
+body.alto-contraste .btn-reiniciar:hover,
+body.alto-contraste .btn-reiniciar:focus,
+body.alto-contraste .btn-inicio:hover,
+body.alto-contraste .btn-inicio:focus,
+body.alto-contraste .btn-fechar:hover,
+body.alto-contraste .btn-fechar:focus {
+    background-color: #000;
+    color: #ffff00;
+    border: 2px solid #ffff00;
+}
+
+body.alto-contraste .salgado-imagem-container {
+    background-color: rgba(255, 255, 0, 0.05);
+    border: 2px solid #ffff00;
+}
+
+/* Botão Voltar */
+.botao-voltar {
+    display: inline-block;
+    margin-top: 30px;
+    padding: 12px 24px;
+    background-color: var(--cor-secundaria);
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.botao-voltar:hover {
+    background-color: #39b3aa;
+    transform: translateX(-5px);
+}
+
+.botao-voltar:focus {
+    outline: 3px solid var(--cor-primaria);
+    outline-offset: 2px;
+}
+
+.btn-voltar-modal {
+    position: absolute;
+    top: 15px;
+    left: 20px;
+    font-size: 1.8em;
+    cursor: pointer;
+    color: var(--cor-primaria);
+    font-weight: bold;
+    background: none;
+    border: none;
+    padding: 10px;
+    transition: all 0.3s ease;
+}
+
+.btn-voltar-modal:hover {
+    color: #ff5252;
+    transform: scale(1.2);
+}
+
+.btn-voltar-modal:focus {
+    outline: 3px solid var(--cor-primaria);
+    outline-offset: 2px;
+}
+
+/* Alto Contraste */
+body.alto-contraste .botao-voltar {
+    background-color: #ffff00;
+    color: #000;
+}
+
+body.alto-contraste .botao-voltar:hover {
+    background-color: #000;
+    color: #ffff00;
+    border: 2px solid #ffff00;
+}
+
+body.alto-contraste .btn-voltar-modal {
+    color: #ffff00;
+}
+
+body.alto-contraste .btn-voltar-modal:hover {
+    color: #ffff00;
+    background-color: rgba(255, 255, 0, 0.2);
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+    .botao-voltar {
+        width: 100%;
+        justify-content: center;
+        margin-bottom: 20px;
+    }
+    
+    .btn-voltar-modal {
+        top: 10px;
+        left: 10px;
+        font-size: 1.5em;
+    }
+}
+
+.foco-visivel {
+    outline: 3px solid var(--cor-primaria);
+    outline-offset: 2px;
+}
+
+body.alto-contraste .foco-visivel {
+    outline: 3px solid #ffff00;
+}
+
+.botao-voltar-container {
+    margin-top: 40px;
+    padding-top: 30px;
+    border-top: 2px solid var(--cor-secundaria);
+    text-align: center;
+}
+
+body.alto-contraste .botao-voltar-container {
+    border-top-color: #ffff00;
+}
+
+/* Conteúdo Receita */
+.conteudo-receita {
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+.receita-container {
+    background-color: white;
+    padding: 40px;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.receita-container h1 {
+    color: var(--cor-primaria);
+    margin-bottom: 20px;
+    font-size: 2em;
+}
+
+.receita-container img {
+    width: 100%;
+    max-height: 400px;
+    object-fit: cover;
+    border-radius: 10px;
+    margin-bottom: 30px;
+}
+
+.secao-ingredientes,
+.secao-preparo,
+.secao-dicas {
+    margin-bottom: 30px;
+}
+
+.secao-ingredientes h2,
+.secao-preparo h2,
+.secao-dicas h2 {
+    color: var(--cor-secundaria);
+    margin-bottom: 15px;
+    font-size: 1.5em;
+}
+
+.secao-ingredientes ul,
+.secao-preparo ol {
+    margin-left: 20px;
+    line-height: 1.8;
+}
+
+.secao-ingredientes li,
+.secao-preparo li {
+    margin-bottom: 12px;
+}
+
+/* Botão Voltar ao Topo */
+.btn-voltar-topo {
+    display: block;
+    margin: 30px auto 0;
+    padding: 12px 24px;
+    background-color: var(--cor-secundaria);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    font-size: 1em;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    min-height: 48px;
+}
+
+.btn-voltar-topo:hover {
+    background-color: #39b3aa;
+    transform: translateY(-3px);
+}
+
+.btn-voltar-topo:focus {
+    outline: 3px solid var(--cor-primaria);
+    outline-offset: 2px;
+}
+
+/* Estilo melhorado para botão voltar ao topo quando aparece por scroll */
+.btn-voltar-topo[style*="display: block"] {
+    box-shadow: 0 6px 16px rgba(0,0,0,0.15);
+    animation: slideInUp 0.4s ease-out;
+}
+
+@keyframes slideInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Alto Contraste */
+body.alto-contraste .botao-voltar-header {
+    background-color: rgba(255, 255, 0, 0.2);
+    color: #ffff00;
+    border: 2px solid #ffff00;
+}
+
+body.alto-contraste .botao-voltar-header:hover {
+    background-color: rgba(255, 255, 0, 0.3);
+}
+
+body.alto-contraste .receita-container {
+    background-color: #000;
+    border: 3px solid #ffff00;
+    color: #ffff00;
+}
+
+body.alto-contraste .receita-container h1 {
+    color: #ffff00;
+}
+
+body.alto-contraste .secao-ingredientes h2,
+body.alto-contraste .secao-preparo h2,
+body.alto-contraste .secao-dicas h2 {
+    color: #ffff00;
+}
+
+body.alto-contraste .btn-voltar-topo {
+    background-color: #ffff00;
+    color: #000;
+}
+
+body.alto-contraste .btn-voltar-topo:hover {
+    background-color: #000;
+    color: #ffff00;
+    border: 2px solid #ffff00;
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+    .cabecalho-topo {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    .cabecalho h1 {
+        font-size: 1.5em;
+        margin: 0;
+    }
+
+    .receita-container {
+        padding: 20px;
+    }
+
+    .receita-container h1 {
+        font-size: 1.5em;
+    }
+
+    .botao-voltar-header {
+        font-size: 0.95em;
+        padding: 8px 12px;
+    }
+}
+
+/* ==================== AVATAR HOME - GESTOS LIBRAS ==================== */
+
+.secao-avatar-home {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    padding: 40px;
+    border-radius: 15px;
+    margin: 40px auto;
+    max-width: 1200px;
+    color: white;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+}
+
+.secao-avatar-home h2 {
+    color: white;
+    margin-bottom: 30px;
+    font-size: calc(var(--font-size-base) * 1.5);
+    text-align: center;
+}
+
+.container-avatar-home {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+.avatar-apresentacao {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 40px;
+}
+
+.avatar-icon-home {
+    font-size: 120px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 140px;
+    height: 140px;
+    background-color: rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    transition: all 0.3s ease;
+    animation: flutuando 3s ease-in-out infinite;
+}
+
+@keyframes flutuando {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+}
+
+.avatar-icon-home.animando {
+    animation: pulsandoGesto 0.6s ease-in-out;
+}
+
+@keyframes pulsandoGesto {
+    0% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.1); opacity: 0.8; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+.controles-audio-home {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.btn-narrar-home,
+.btn-parar-audio-home {
+    padding: 15px 25px;
+    font-size: calc(var(--font-size-base) * 1.1);
+    background-color: white;
+    color: #667eea;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: all 0.3s ease;
+    min-height: 44px;
+    white-space: nowrap;
+}
+
+.btn-narrar-home:hover,
+.btn-parar-audio-home:hover {
+    background-color: #f0f0f0;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+.btn-narrar-home:active,
+.btn-parar-audio-home:active {
+    transform: translateY(0px);
+}
+
+.controles-avatar-home {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.controles-avatar-home label {
+    font-weight: bold;
+    font-size: calc(var(--font-size-base) * 1.05);
+}
+
+.controles-avatar-home select {
+    padding: 12px 15px;
+    border: 2px solid white;
+    border-radius: 8px;
+    font-size: calc(var(--font-size-base) * 1.05);
+    cursor: pointer;
+    background-color: white;
+    color: #333;
+    min-height: 44px;
+    transition: all 0.3s ease;
+}
+
+.controles-avatar-home select:hover {
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+.controles-avatar-home select:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.3);
+}
+
+/* Alto Contraste - Avatar Home */
+body.alto-contraste .secao-avatar-home {
+    background-color: #000;
+    border: 3px solid #ffff00;
+    color: #ffff00;
+}
+
+body.alto-contraste .avatar-icon-home {
+    background-color: rgba(255, 255, 0, 0.2);
+    border: 2px solid #ffff00;
+}
+
+body.alto-contraste .btn-narrar-home,
+body.alto-contraste .btn-parar-audio-home {
+    background-color: #ffff00;
+    color: #000;
+    border: 2px solid #ffff00;
+}
+
+body.alto-contraste .btn-narrar-home:hover,
+body.alto-contraste .btn-parar-audio-home:hover {
+    background-color: #000;
+    color: #ffff00;
+    border: 2px solid #ffff00;
+}
+
+body.alto-contraste .controles-avatar-home label {
+    color: #ffff00;
+}
+
+body.alto-contraste .controles-avatar-home select {
+    background-color: #ffff00;
+    color: #000;
+    border: 2px solid #ffff00;
+}
+
+/* Modo Disléxico - Avatar Home */
+body.modo-dislexia .controles-avatar-home label,
+body.modo-dislexia .btn-narrar-home,
+body.modo-dislexia .btn-parar-audio-home,
+body.modo-dislexia .controles-avatar-home select {
+    font-family: 'OpenDyslexic', 'Segoe UI', sans-serif;
+    letter-spacing: 0.05em;
+}
+
+/* Responsividade - Avatar Home */
+@media (max-width: 768px) {
+    .secao-avatar-home {
+        padding: 25px;
+        margin: 25px auto;
+    }
+
+    .avatar-apresentacao {
+        flex-direction: column;
+        gap: 25px;
+    }
+
+    .avatar-icon-home {
+        font-size: 80px;
+        width: 110px;
+        height: 110px;
+    }
+
+    .btn-narrar-home,
+    .btn-parar-audio-home {
+        padding: 12px 20px;
+        font-size: calc(var(--font-size-base) * 0.95);
+    }
+
+    .controles-avatar-home {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .controles-avatar-home select {
+        width: 100%;
+    }
+}
+
+/* ==================== PAINEL ASSISTENTE DE LIBRAS ==================== */
+
+.painel-assistente-libras {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    width: 320px;
+    max-height: 600px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-radius: 12px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    animation: slideUp 0.5s ease-out;
+    transition: all 0.3s ease;
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.assistente-header {
+    background: rgba(255, 255, 255, 0.15);
+    padding: 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid rgba(255, 255, 255, 0.3);
+    color: white;
+}
+
+.assistente-header h3 {
+    font-size: 1rem;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    font-weight: 600;
+}
+
+.btn-toggle-assistente {
+    background: rgba(255, 255, 255, 0.3);
+    border: none;
+    color: white;
+    width: 32px;
+    height: 32px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 1.2rem;
+    transition: all 0.3s ease;
+}
+
+.btn-toggle-assistente:hover {
+    background: rgba(255, 255, 255, 0.5);
+    transform: scale(1.05);
+}
+
+.assistente-conteudo {
+    padding: 1.5rem;
+    overflow-y: auto;
+    max-height: calc(600px - 60px);
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.avatar-libras-grande {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1rem;
+    min-height: 100px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    padding: 1rem;
+}
+
+.mao-esquerda,
+.mao-direita,
+.avatar-principal {
+    font-size: 3rem;
+    line-height: 1;
+    animation: pulso 1s ease-in-out infinite;
+}
+
+.avatar-principal {
+    animation: bounce 2s ease-in-out infinite;
+}
+
+@keyframes pulso {
+    0%, 100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+    50% {
+        opacity: 0.7;
+        transform: scale(0.95);
+    }
+}
+
+@keyframes bounce {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+/* ==================== AVATAR COM GESTOS DE LIBRAS ==================== */
+
+.avatar-gestos-libras {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1.5rem;
+    min-height: 150px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    padding: 2rem;
+    margin-bottom: 1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.avatar-gestos-libras:hover {
+    background: rgba(255, 255, 255, 0.15);
+    transform: scale(1.02);
+}
+
+.avatar-gestos-libras:active {
+    transform: scale(0.98);
+}
+
+/* Mãos de Libras */
+.mao-libras {
+    font-size: 3rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 0.2rem;
+    transition: all 0.3s ease;
+}
+
+.mao-esquerda-libras {
+    animation: flutuarEsquerda 2s ease-in-out infinite;
+}
+
+.mao-direita-libras {
+    animation: flutuarDireita 2s ease-in-out infinite;
+}
+
+@keyframes flutuarEsquerda {
+    0%, 100% { transform: translateX(0) translateY(0); }
+    50% { transform: translateX(-5px) translateY(-10px); }
+}
+
+@keyframes flutuarDireita {
+    0%, 100% { transform: translateX(0) translateY(0); }
+    50% { transform: translateX(5px) translateY(-10px); }
+}
+
+/* Dedos das Mãos */
+.dedo {
+    font-size: 2rem;
+    display: inline-block;
+    transition: all 0.2s ease;
+}
+
+.dedo-polegar {
+    animation: mexerPolegar 0.8s ease-in-out infinite;
+}
+
+.dedo-indicador, .dedo-medio, .dedo-anelar, .dedo-mindinho {
+    animation: mexerDedos 0.6s ease-in-out infinite;
+}
+
+@keyframes mexerPolegar {
+    0%, 100% { transform: rotateZ(0deg) scale(1); }
+    50% { transform: rotateZ(20deg) scale(1.1); }
+}
+
+@keyframes mexerDedos {
+    0%, 100% { opacity: 1; transform: translateY(0); }
+    50% { opacity: 0.6; transform: translateY(3px); }
+}
+
+/* Avatar Principal */
+.avatar-principal-libras {
+    font-size: 5rem;
+    line-height: 1;
+    animation: pulsoLibras 1.5s ease-in-out infinite;
+}
+
+@keyframes pulsoLibras {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.05); opacity: 0.9; }
+}
+
+/* Animações de Gestos Específicos */
+.mao-libras.gesto-abrir {
+    animation: abrirMao 0.6s ease-out;
+}
+
+@keyframes abrirMao {
+    0% { transform: scale(0.8); }
+    100% { transform: scale(1.2); }
+}
+
+.mao-libras.gesto-fechar {
+    animation: fecharMao 0.6s ease-out;
+}
+
+@keyframes fecharMao {
+    0% { transform: scale(1.2); }
+    100% { transform: scale(0.8); }
+}
+
+.mao-libras.gesto-girar {
+    animation: girarMao 0.8s ease-out;
+}
+
+@keyframes girarMao {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.mao-libras.gesto-subir {
+    animation: subirMao 0.6s ease-out;
+}
+
+@keyframes subirMao {
+    0% { transform: translateY(20px); }
+    100% { transform: translateY(-20px); }
+}
+
+.mao-libras.gesto-descer {
+    animation: descerMao 0.6s ease-out;
+}
+
+@keyframes descerMao {
+    0% { transform: translateY(-20px); }
+    100% { transform: translateY(20px); }
+}
+
+/* Avatar Gesto Principal */
+@keyframes flutuarGesto {
+    0%, 100% {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+    }
+    50% {
+        transform: translateY(-15px) scale(1.05);
+        opacity: 0.9;
+    }
+}
+
+/* Animações de Gestos Específicos */
+.avatar-gesto-principal.gesto-receita {
+    animation: girarReceita 0.6s ease-in-out;
+}
+
+@keyframes girarReceita {
+    0% { transform: rotateZ(0deg) scale(1); }
+    50% { transform: rotateZ(10deg) scale(1.1); }
+    100% { transform: rotateZ(0deg) scale(1); }
+}
+
+.avatar-gesto-principal.gesto-ingrediente {
+    animation: mexerIngrediente 0.6s ease-in-out;
+}
+
+@keyframes mexerIngrediente {
+    0% { transform: translateX(0) scale(1); }
+    25% { transform: translateX(-8px) scale(1.05); }
+    50% { transform: translateX(8px) scale(1.08); }
+    75% { transform: translateX(-4px) scale(1.05); }
+    100% { transform: translateX(0) scale(1); }
+}
+
+.avatar-gesto-principal.gesto-preparacao {
+    animation: esfregarmãos 0.6s ease-in-out;
+}
+
+@keyframes esfregarmãos {
+    0% { transform: rotateX(0deg) scale(1); }
+    50% { transform: rotateX(20deg) scale(1.1); }
+    100% { transform: rotateX(0deg) scale(1); }
+}
+
+.avatar-gesto-principal.gesto-assar {
+    animation: aquecer 0.6s ease-in-out;
+}
+
+@keyframes aquecer {
+    0%, 100% { transform: scale(1) rotateZ(0deg); }
+    25% { transform: scale(1.15) rotateZ(5deg); }
+    75% { transform: scale(1.15) rotateZ(-5deg); }
+}
+
+.avatar-gesto-principal.gesto-concluido {
+    animation: comemorar 0.8s ease-in-out;
+}
+
+@keyframes comemorar {
+    0%, 100% { transform: translateY(0) rotateZ(0deg); }
+    25% { transform: translateY(-20px) rotateZ(15deg); }
+    50% { transform: translateY(0) rotateZ(0deg); }
+    75% { transform: translateY(-15px) rotateZ(-15deg); }
+}
+
+.avatar-gesto-principal.gesto-procurar {
+    animation: procurar 0.6s ease-in-out;
+}
+
+@keyframes procurar {
+    0% { transform: scale(1) rotateY(0deg); }
+    50% { transform: scale(1.1) rotateY(10deg); }
+    100% { transform: scale(1) rotateY(0deg); }
+}
+
+.avatar-gesto-principal.gesto-adicionar {
+    animation: levantarMao 0.6s ease-in-out;
+}
+
+@keyframes levantarMao {
+    0% { transform: translateY(0) scale(1); }
+    50% { transform: translateY(-20px) scale(1.15); }
+    100% { transform: translateY(0) scale(1); }
+}
+
+.avatar-gesto-principal.gesto-misturar {
+    animation: circular 0.8s ease-in-out;
+}
+
+@keyframes circular {
+    0% { transform: rotate(0deg) scale(1); }
+    50% { transform: rotate(180deg) scale(1.1); }
+    100% { transform: rotate(360deg) scale(1); }
+}
+
+.info-gesto {
+    background: rgba(255, 255, 255, 0.95);
+    padding: 0.8rem;
+    border-radius: 6px;
+    text-align: center;
+    color: #333;
+}
+
+.info-gesto p {
+    margin: 0;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.estado-mini {
+    font-size: 0.8rem !important;
+    color: #666;
+    margin-top: 0.3rem !important;
+    font-weight: 400 !important;
+}
+
+.transcricao-container {
+    background: rgba(0, 0, 0, 0.2);
+    padding: 0.8rem;
+    border-radius: 6px;
+    color: white;
+}
+
+.transcricao-container h4 {
+    font-size: 0.85rem;
+    margin: 0 0 0.5rem 0;
+    font-weight: 600;
+}
+
+.transcricao-texto {
+    background: rgba(255, 255, 255, 0.15);
+    padding: 0.6rem;
+    border-radius: 4px;
+    font-size: 0.8rem;
+    line-height: 1.4;
+    max-height: 120px;
+    overflow-y: auto;
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.controles-assistente {
+    display: flex;
+    gap: 0.5rem;
+    justify-content: center;
+}
+
+.btn-assistente {
+    padding: 0.6rem 1rem;
+    background: rgba(255, 255, 255, 0.25);
+    color: white;
+    border: 2px solid rgba(255, 255, 255, 0.5);
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.8rem;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    flex: 1;
+}
+
+.btn-assistente:hover {
+    background: rgba(255, 255, 255, 0.4);
+    border-color: rgba(255, 255, 255, 0.8);
+    transform: scale(1.05);
+}
+
+.btn-assistente:active {
+    transform: scale(0.95);
+}
+
+/* ==================== ABAS DO ASSISTENTE ==================== */
+
+.abas-assistente {
+    display: flex;
+    gap: 0.5rem;
+    border-bottom: 2px solid rgba(255, 255, 255, 0.2);
+    margin: 0 -1.5rem 1rem -1.5rem;
+    padding: 0 1.5rem;
+    background: rgba(0, 0, 0, 0.1);
+}
+
+.aba-btn {
+    flex: 1;
+    padding: 0.75rem;
+    background: transparent;
+    color: rgba(255, 255, 255, 0.6);
+    border: none;
+    border-bottom: 3px solid transparent;
+    cursor: pointer;
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    white-space: nowrap;
+}
+
+.aba-btn:hover {
+    color: rgba(255, 255, 255, 0.9);
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.aba-btn.aba-ativa {
+    color: white;
+    border-bottom-color: #fff;
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.aba-conteudo {
+    display: none;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.aba-conteudo.aba-ativa {
+    display: flex;
+}
+
+/* Zona de Drop para Receita */
+.zona-drop {
+    border: 2px dashed rgba(255, 255, 255, 0.5);
+    border-radius: 8px;
+    padding: 1.5rem;
+    text-align: center;
+    cursor: pointer;
+    background: rgba(255, 255, 255, 0.1);
+    transition: all 0.3s ease;
+}
+
+.zona-drop:hover {
+    border-color: rgba(255, 255, 255, 0.8);
+    background: rgba(255, 255, 255, 0.15);
+}
+
+.zona-drop.drag-over {
+    border-color: #fff;
+    background: rgba(255, 255, 255, 0.25);
+    transform: scale(1.02);
+}
+
+.drop-text {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 0.85rem;
+    margin: 0;
+    font-weight: 600;
+}
+
+/* Textarea para Receita */
+.textarea-receita {
+    width: 100%;
+    height: 100px;
+    padding: 0.8rem;
+    background: rgba(255, 255, 255, 0.95);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 6px;
+    font-size: 0.8rem;
+    font-family: monospace;
+    resize: vertical;
+    color: #333;
+    max-height: 150px;
+}
+
+.textarea-receita::placeholder {
+    color: #999;
+}
+
+.textarea-receita:focus {
+    outline: none;
+    border-color: rgba(255, 255, 255, 0.8);
+    background: rgba(255, 255, 255, 1);
+}
+
+/* Botão de Tradução */
+.btn-traduzir-receita {
+    padding: 0.8rem;
+    background: rgba(255, 255, 255, 0.3);
+    color: white;
+    border: 2px solid rgba(255, 255, 255, 0.5);
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.btn-traduzir-receita:hover {
+    background: rgba(255, 255, 255, 0.5);
+    border-color: rgba(255, 255, 255, 0.9);
+    transform: scale(1.02);
+}
+
+.btn-traduzir-receita:active {
+    transform: scale(0.98);
+}
+
+/* Avatar Pequeno (Aba Receita) */
+.avatar-libras-pequeno {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.8rem;
+    min-height: 70px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    padding: 1rem;
+}
+
+.mao-esquerda-mini,
+.mao-direita-mini,
+.avatar-principal-mini {
+    font-size: 2rem;
+    line-height: 1;
+    animation: pulso 1s ease-in-out infinite;
+}
+
+.avatar-principal-mini {
+    animation: bounce 2s ease-in-out infinite;
+}
+
+/* Info da Tradução */
+.info-traducao {
+    background: rgba(255, 255, 255, 0.95);
+    padding: 0.8rem;
+    border-radius: 6px;
+    text-align: center;
+    color: #333;
+}
+
+.info-traducao p {
+    margin: 0;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+/* Controles de Tradução */
+.controles-traducao {
+    display: flex;
+    gap: 0.5rem;
+    justify-content: center;
+}
+
+.btn-traducao {
+    padding: 0.6rem 1rem;
+    background: rgba(255, 255, 255, 0.25);
+    color: white;
+    border: 2px solid rgba(255, 255, 255, 0.5);
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.8rem;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    flex: 1;
+}
+
+.btn-traducao:hover {
+    background: rgba(255, 255, 255, 0.4);
+    border-color: rgba(255, 255, 255, 0.8);
+    transform: scale(1.05);
+}
+
+/* Alto Contraste para Painel */
+body.alto-contraste .painel-assistente-libras {
+    background: linear-gradient(135deg, #000 0%, #000 100%);
+    border: 3px solid #ffff00;
+}
+
+body.alto-contraste .assistente-header {
+    background: #ffff00;
+    color: #000;
+    border-color: #000;
+}
+
+body.alto-contraste .assistente-header h3 {
+    color: #000;
+}
+
+body.alto-contraste .btn-toggle-assistente {
+    background: #000;
+    color: #ffff00;
+    border: 2px solid #ffff00;
+}
+
+body.alto-contraste .btn-toggle-assistente:hover {
+    background: #ffff00;
+    color: #000;
+}
+
+body.alto-contraste .mao-esquerda,
+body.alto-contraste .mao-direita,
+body.alto-contraste .avatar-principal {
+    filter: drop-shadow(0 0 5px #ffff00);
+}
+
+body.alto-contraste .info-gesto {
+    background: #ffff00;
+    color: #000;
+    border: 2px solid #000;
+}
+
+body.alto-contraste .transcricao-container {
+    background: #000;
+    border: 2px solid #ffff00;
+}
+
+body.alto-contraste .transcricao-texto {
+    background: #000;
+    color: #ffff00;
+    border: 2px solid #ffff00;
+}
+
+body.alto-contraste .btn-assistente {
+    background: #ffff00;
+    color: #000;
+    border: 2px solid #000;
+}
+
+body.alto-contraste .btn-assistente:hover {
+    background: #000;
+    color: #ffff00;
+    border-color: #ffff00;
+}
+
+body.alto-contraste .avatar-gestos-libras {
+    background: rgba(255, 255, 0, 0.15);
+    border: 2px solid #ffff00;
+}
+
+body.alto-contraste .mao-libras {
+    color: #ffff00;
+    text-shadow: 0 0 10px rgba(255, 255, 0, 0.5);
+}
+
+body.alto-contraste .avatar-principal-libras {
+    color: #ffff00;
+    text-shadow: 0 0 15px rgba(255, 255, 0, 0.7);
+}
+
+body.alto-contraste .dedo {
+    filter: drop-shadow(0 0 5px #ffff00);
+}
+
+/* Responsividade Painel */
+@media (max-width: 768px) {
+    .painel-assistente-libras {
+        width: 280px;
+        right: 10px;
+        bottom: 10px;
+    }
+
+    .assistente-conteudo {
+        padding: 1rem;
+    }
+
+    .avatar-libras-grande {
+        min-height: 80px;
+        gap: 0.5rem;
+        padding: 0.8rem;
+    }
+
+    .mao-esquerda,
+    .mao-direita,
+    .avatar-principal {
+        font-size: 2.5rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .painel-assistente-libras {
+        width: 90vw;
+        max-width: 300px;
+        right: 5%;
+        bottom: 80px;
+    }
+
+    .avatar-libras-grande {
+        gap: 0.3rem;
+        min-height: 70px;
+    }
+
+    .mao-esquerda,
+    .mao-direita,
+    .avatar-principal {
+        font-size: 2rem;
+    }
+
+    .controles-assistente {
+        flex-wrap: wrap;
+    }
+
+    .btn-assistente {
+        flex: 0 1 calc(50% - 0.25rem);
+        padding: 0.5rem 0.8rem;
+        font-size: 0.75rem;
+    }
+}
+
+/* ==================== VLIBRAS HANDS SYSTEM ==================== */
+
+.container-maos-vlibras {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 1.5rem;
+    background: linear-gradient(135deg, rgba(0, 102, 204, 0.1) 0%, rgba(76, 205, 196, 0.1) 100%);
+    border-radius: 12px;
+    min-height: 200px;
+}
+
+.vlibras-hands {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2rem;
+    padding: 2rem;
+    cursor: pointer;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.8);
+    border: 2px solid rgba(0, 102, 204, 0.3);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+.vlibras-hands:hover {
+    background: rgba(0, 102, 204, 0.15);
+    border-color: rgba(0, 102, 204, 0.6);
+    transform: scale(1.02);
+}
+
+.vlibras-hands:active {
+    transform: scale(0.98);
+}
+
+.vlibras-hands:focus {
+    outline: 3px solid #0066cc;
+    outline-offset: 2px;
+}
+
+/* Mãos VLibras */
+.vlibras-hand {
+    font-size: 3.5rem;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.hand-palm {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+}
+
+/* Dedos individuais */
+.finger {
+    position: absolute;
+    font-size: 1.8rem;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+}
+
+.vlibras-hand-left {
+    animation: flutuarEsquerda 3s ease-in-out infinite;
+}
+
+.vlibras-hand-right {
+    animation: flutuarDireita 3s ease-in-out infinite;
+}
+
+/* Posições dos dedos - Mão Esquerda */
+.vlibras-hand-left .finger-thumb {
+    top: 20%;
+    left: -30%;
+    animation: mexerPolegarEsq 1s ease-in-out infinite;
+}
+
+.vlibras-hand-left .finger-index {
+    top: -25%;
+    left: 5%;
+    animation: mexerDedoEsq 0.8s ease-in-out infinite 0.1s;
+}
+
+.vlibras-hand-left .finger-middle {
+    top: -15%;
+    right: 10%;
+    animation: mexerDedoEsq 0.8s ease-in-out infinite 0.2s;
+}
+
+.vlibras-hand-left .finger-ring {
+    bottom: 0%;
+    right: 5%;
+    animation: mexerDedoEsq 0.8s ease-in-out infinite 0.3s;
+}
+
+.vlibras-hand-left .finger-pinky {
+    bottom: 15%;
+    right: -25%;
+    animation: mexerDedoEsq 0.8s ease-in-out infinite 0.4s;
+}
+
+/* Posições dos dedos - Mão Direita */
+.vlibras-hand-right .finger-thumb {
+    top: 20%;
+    right: -30%;
+    animation: mexerPolegarDir 1s ease-in-out infinite;
+}
+
+.vlibras-hand-right .finger-index {
+    top: -25%;
+    right: 5%;
+    animation: mexerDedoDir 0.8s ease-in-out infinite 0.1s;
+}
+
+.vlibras-hand-right .finger-middle {
+    top: -15%;
+    left: 10%;
+    animation: mexerDedoDir 0.8s ease-in-out infinite 0.2s;
+}
+
+.vlibras-hand-right .finger-ring {
+    bottom: 0%;
+    left: 5%;
+    animation: mexerDedoDir 0.8s ease-in-out infinite 0.3s;
+}
+
+.vlibras-hand-right .finger-pinky {
+    bottom: 15%;
+    left: -25%;
+    animation: mexerDedoDir 0.8s ease-in-out infinite 0.4s;
+}
+
+/* Avatar Principal */
+.vlibras-avatar {
+    font-size: 4rem;
+    animation: pulsarVLibras 1.5s ease-in-out infinite;
+}
+
+/* Info do Gesto */
+.vlibras-gesto-info {
+    text-align: center;
+    padding: 1rem;
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 8px;
+    border-left: 4px solid #0066cc;
+    width: 100%;
+}
+
+#vlibrasNomeGesto {
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: #0066cc;
+    margin-bottom: 0.5rem;
+}
+
+.vlibras-descricao {
+    color: #666;
+    font-size: 0.95rem;
+    margin: 0;
+}
+
+/* ==================== ANIMAÇÕES VLIBRAS ==================== */
+
+@keyframes flutuarEsquerda {
+    0%, 100% {
+        transform: translateX(-5px) translateY(0px);
+    }
+    50% {
+        transform: translateX(-10px) translateY(-8px);
+    }
+}
+
+@keyframes flutuarDireita {
+    0%, 100% {
+        transform: translateX(5px) translateY(0px);
+    }
+    50% {
+        transform: translateX(10px) translateY(-8px);
+    }
+}
+
+@keyframes mexerPolegarEsq {
+    0%, 100% {
+        transform: rotateZ(-10deg) scale(1);
+    }
+    50% {
+        transform: rotateZ(15deg) scale(1.1);
+    }
+}
+
+@keyframes mexerPolegarDir {
+    0%, 100% {
+        transform: rotateZ(10deg) scale(1);
+    }
+    50% {
+        transform: rotateZ(-15deg) scale(1.1);
+    }
+}
+
+@keyframes mexerDedoEsq {
+    0%, 100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+    50% {
+        opacity: 0.7;
+        transform: translateY(4px);
+    }
+}
+
+@keyframes mexerDedoDir {
+    0%, 100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+    50% {
+        opacity: 0.7;
+        transform: translateY(4px);
+    }
+}
+
+@keyframes pulsarVLibras {
+    0%, 100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+    50% {
+        transform: scale(1.08);
+        opacity: 0.95;
+    }
+}
+
+/* Gestos - Abrir */
+.vlibras-hand.gesto-abrir {
+    animation: gestoAbrir 0.6s ease-out !important;
+}
+
+@keyframes gestoAbrir {
+    0% {
+        transform: scale(0.8);
+    }
+    100% {
+        transform: scale(1.3);
+    }
+}
+
+/* Gestos - Fechar */
+.vlibras-hand.gesto-fechar {
+    animation: gestoFechar 0.6s ease-out !important;
+}
+
+@keyframes gestoFechar {
+    0% {
+        transform: scale(1.3);
+    }
+    100% {
+        transform: scale(0.8);
+    }
+}
+
+/* Gestos - Girar */
+.vlibras-hand.gesto-girar {
+    animation: gestoGirar 0.6s ease-out !important;
+}
+
+@keyframes gestoGirar {
+    0% {
+        transform: rotateZ(0deg);
+    }
+    100% {
+        transform: rotateZ(360deg);
+    }
+}
+
+/* Gestos - Subir */
+.vlibras-hand.gesto-subir {
+    animation: gestoSubir 0.6s ease-out !important;
+}
+
+@keyframes gestoSubir {
+    0% {
+        transform: translateY(30px);
+        opacity: 0.7;
+    }
+    100% {
+        transform: translateY(-30px);
+        opacity: 1;
+    }
+}
+
+/* Gestos - Descer */
+.vlibras-hand.gesto-descer {
+    animation: gestoDescer 0.6s ease-out !important;
+}
+
+@keyframes gestoDescer {
+    0% {
+        transform: translateY(-30px);
+        opacity: 0.7;
+    }
+    100% {
+        transform: translateY(30px);
+        opacity: 1;
+    }
+}
+
+/* Alto Contraste - VLibras */
+body.alto-contraste .container-maos-vlibras {
+    background: rgba(255, 255, 0, 0.2);
+    border: 2px solid #ffff00;
+}
+
+body.alto-contraste .vlibras-hands {
+    background: rgba(0, 0, 0, 0.8);
+    border: 2px solid #ffff00;
+}
+
+body.alto-contraste .vlibras-hands:hover {
+    background: rgba(255, 255, 0, 0.2);
+}
+
+body.alto-contraste .vlibras-hand,
+body.alto-contraste .vlibras-avatar,
+body.alto-contraste .finger {
+    color: #ffff00;
+    text-shadow: 0 0 10px rgba(255, 255, 0, 0.8);
+}
+
+body.alto-contraste .vlibras-gesto-info {
+    background: rgba(0, 0, 0, 0.8);
+    border-color: #ffff00;
+    color: #ffff00;
+}
+
+body.alto-contraste #vlibrasNomeGesto {
+    color: #ffff00;
+}
+
+body.alto-contraste .vlibras-descricao {
+    color: #ffff00;
+}
+
+/* Sugestões de Busca */
+#sugestoesBusca .sugestao {
+    padding: 8px 12px;
+    cursor: pointer;
+    border-bottom: 1px solid #eee;
+}
+
+#sugestoesBusca .sugestao:last-child {
+    border-bottom: none;
+}
+
+#sugestoesBusca .sugestao:hover,
+#sugestoesBusca .sugestao.sugestao-ativa {
+    background-color: #667eea;
+    color: #fff;
+}
+
+/* Foco em uma única receita (busca) */
+.receitas-grid.card-single-focused {
+    display: flex;
+    justify-content: center;
+    gap: 0;
+    padding: 20px 0;
+}
+
+.receitas-grid.card-single-focused .card-receita {
+    flex: 0 0 100%;
+    max-width: 900px;
+    margin: 0 auto 24px auto;
+    transform: none;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+}
+
+/* Modal de receita em formato maior para salgados */
+.modal-receita-custom,
+.modal-conteudo.salgado-large {
+    max-width: 1100px;
+    width: 95%;
+}
+
+.modal-receita-custom .receita-container img,
+.modal-conteudo.salgado-large .receita-container img {
+    max-height: 600px;
+    width: 100%;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+/* Botão flutuante Voltar ao Topo (fixo) */
+.btn-voltar-topo-fixo {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    z-index: 1200;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #39b3aa;
+    color: #fff;
+    border: none;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.2);
+    cursor: pointer;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.btn-voltar-topo-fixo:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+}
+
+/* Botão flutuante Descer ao Final (fixo) */
+.btn-descer-final-fixo {
+    position: fixed;
+    right: 20px;
+    bottom: 80px;
+    z-index: 1200;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #39b3aa;
+    color: #fff;
+    border: none;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.2);
+    cursor: pointer;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.btn-descer-final-fixo:hover {
+    transform: translateY(4px);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+}
+
+/* Botão fixo dentro do modal para voltar ao topo do conteúdo do modal */
+.btn-modal-topo-fixed {
+    position: fixed;
+    right: 40px;
+    bottom: 40px;
+    z-index: 3500;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background-color: var(--cor-primaria);
+    color: #fff;
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    cursor: pointer;
+    font-size: 1.1em;
+}
+.btn-modal-topo-fixed:hover,
+.btn-modal-topo-fixed:focus {
+    transform: translateY(-3px);
+    outline: 3px solid rgba(255,255,255,0.2);
+}
+
+/* Botão Voltar ao Início dentro do modal */
+/* Botão Voltar ao Início dentro do modal (cor rosa, igual tema) */
+.btn-voltar-inicio-modal {
+    margin-left:8px;
+    background-color: var(--cor-primaria);
+    color: #fff;
+    border-radius: 6px;
+    padding: 8px 10px;
+    border: none;
+    cursor: pointer;
+}
+.btn-voltar-inicio-modal:hover { background-color: #ff5252; }
+
+/* Botão/link Voltar ao Início na página individual de receita */
+.botao-inicio-receita {
+    display: inline-block;
+    margin: 18px auto 0;
+    padding: 10px 14px;
+    background-color: var(--cor-primaria);
+    color: #fff;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+    box-shadow: 0 10px 26px rgba(0,0,0,0.15);
+}
+.botao-inicio-receita:hover { opacity: 0.95; }
+
+/* Ajustes responsivos para modal maior */
+@media (max-width: 1024px) {
+    .modal-receita-custom,
+    .modal-conteudo.salgado-large {
+        max-width: 940px;
+    }
+}
+
+@media (max-width: 600px) {
+    .receitas-grid.card-single-focused .card-receita {
+        padding: 0 10px;
+    }
+
+    .modal-receita-custom .receita-container img,
+    .modal-conteudo.salgado-large .receita-container img {
+        max-height: 360px;
+        object-fit: cover;
+    }
+}
+
+[vw] {
+    position: fixed !important;
+    z-index: 999999 !important;
+}
+
+[vw-access-button] {
+    display: flex !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    position: fixed !important;
+    right: 25px !important;
+    top: 50% !important;
+    z-index: 999999 !important;
+}
+
+[vw-plugin-wrapper] {
+    z-index: 999999 !important;
+}

@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="description" content="Glossário Visual em LIBRAS - Educação inclusiva e acessível com Avatar Intérprete">
+  <title>Glossário Visual - LIBRAS Inclusivo com Avatar</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="avatar-libras.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  <!-- VLibras widget -->
+  <div vw class="enabled">
+    <div vw-access-button class="active"></div>
+    <div vw-plugin-wrapper></div>
+  </div>
+  <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+  <script>new window.VLibras.Widget('https://vlibras.gov.br/app');</script>
+
+  <!-- Skip to main content -->
+  <a href="#main" class="skip-link">Pular para conteúdo principal</a>
+
+  <!-- Header -->
+  <header class="header" role="banner">
+    <div class="header-content">
+      <div class="logo">
+        <i class="fas fa-sign-language"></i>
+        <h1>Glossário Visual LIBRAS</h1>
+      </div>
+      <nav class="header-nav" role="navigation" aria-label="Principal">
+        <button id="themeToggle" class="theme-btn" aria-label="Alternar contraste" title="Alto contraste">
+          <i class="fas fa-circle-half-stroke"></i>
+        </button>
+        <button id="fontToggle" class="font-btn" aria-label="Aumentar fonte" title="Aumentar tamanho da fonte">
+          <i class="fas fa-text"></i> A+
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-content">
+      <h2>Aprenda LIBRAS de Forma Visual e Inclusiva</h2>
+      <p>Conteúdo em vídeo com sinais, legendas e descrições simplificadas</p>
+    </div>
+    
+    <!-- Avatar de Libras -->
+    <div id="avatarContainer" class="hero-avatar"></div>
+  </section>
+
+  <!-- Main Content -->
+  <main id="main" class="container">
+    <!-- Filtros -->
+    <section class="filters" aria-label="Filtros de busca">
+      <input 
+        type="text" 
+        id="searchInput" 
+        class="search-input" 
+        placeholder="Buscar sinal..."
+        aria-label="Buscar por sinal"
+      />
+      <div class="category-filters">
+        <button class="filter-btn active" data-category="all" aria-pressed="true">
+          Todos
+        </button>
+        <button class="filter-btn" data-category="cumprimentos" aria-pressed="false">
+          Cumprimentos
+        </button>
+        <button class="filter-btn" data-category="saude" aria-pressed="false">
+          Saúde
+        </button>
+        <button class="filter-btn" data-category="emergencias" aria-pressed="false">
+          Emergências
+        </button>
+      </div>
+    </section>
+
+    <!-- Grid de Cards -->
+    <section id="grid" class="cards-grid" aria-label="Lista de sinais LIBRAS">
+    </section>
+
+    <!-- Modal -->
+    <dialog id="modal" class="modal">
+      <div class="modal-content">
+        <button id="closeModal" class="modal-close" aria-label="Fechar modal">
+          <i class="fas fa-times"></i>
+        </button>
+        
+        <div class="modal-header">
+          <h2 id="modalTitle"></h2>
+        </div>
+
+        <div class="modal-body">
+          <figure class="modal-image-container">
+            <img id="modalImage" alt="" class="modal-image">
+          </figure>
+
+          <div class="modal-video-container">
+            <video 
+              id="modalVideo" 
+              controls 
+              preload="metadata" 
+              aria-label="Vídeo do sinal em LIBRAS"
+              class="modal-video"
+            ></video>
+            <figcaption id="videoCaption" class="video-caption"></figcaption>
+          </div>
+
+          <div class="modal-text">
+            <h3>Descrição</h3>
+            <p id="modalText"></p>
+            <div class="modal-meta">
+              <span class="category-badge" id="modalCategory"></span>
+              <span class="difficulty" id="modalDifficulty"></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button id="sendToChat" class="btn btn-primary">
+            <i class="fas fa-paper-plane"></i> Enviar para Chat
+          </button>
+          <button id="shareBtn" class="btn btn-secondary">
+            <i class="fas fa-share-alt"></i> Compartilhar
+          </button>
+        </div>
+      </div>
+    </dialog>
+
+    <!-- Chat Assistente com Avatar -->
+    <aside class="chat-widget com-avatar" aria-label="Assistente de chat com Avatar">
+      <div class="chat-header">
+        <h3><i class="fas fa-robot"></i> Assistente LIBRAS</h3>
+        <button id="toggleChat" class="chat-toggle" aria-label="Minimizar chat">
+          <i class="fas fa-minus"></i>
+        </button>
+      </div>
+
+      <div id="messages" class="chat-messages" role="log" aria-live="polite" aria-label="Mensagens do chat">
+        <div class="message bot">
+          <div>👋 Olá! Bem-vindo ao Glossário Visual LIBRAS. Como posso ajudá-lo?</div>
+        </div>
+      </div>
+
+      <form id="chatForm" class="chat-form" aria-label="Formulário de mensagem">
+        <input 
+          id="chatInput" 
+          type="text" 
+          placeholder="Digite sua mensagem..."
+          aria-label="Campo de mensagem"
+          autocomplete="off"
+        />
+        <button type="submit" aria-label="Enviar mensagem">
+          <i class="fas fa-paper-plane"></i>
+        </button>
+      </form>
+    </aside>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>&copy; 2025 Glossário Visual LIBRAS | Educação Inclusiva e Acessível</p>
+    <p>
+      <a href="#about">Sobre</a> • 
+      <a href="#credits">Créditos</a> • 
+      <a href="#accessibility">Acessibilidade</a>
+    </p>
+    <p style="font-size: 0.9rem; margin-top: 0.5rem; color: #999;">
+      ✨ Desenvolvido com ❤️ para inclusão e acessibilidade | 
+      <a href="#libras" style="color: #0066cc;">Avatar LIBRAS v1.0</a>
+    </p>
+  </footer>
+
+  <!-- Scripts na ordem correta -->
+  <script src="gestos-libras.js"></script>
+  <script src="app-integrado.js"></script>
+
+  <!-- Estilos adicionais para animação de entrada -->
+  <style>
+    @keyframes slideUp {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Ajustes responsivos para avatar */
+    .hero-avatar {
+      margin-top: 1.5rem;
+      animation: slideUp 0.5s ease forwards;
+    }
+
+    /* Indicador visual de sincronização */
+    .avatar-gesto-libras.sincronizando {
+      border: 2px solid #0066cc;
+      box-shadow: 0 0 10px rgba(0, 102, 204, 0.5);
+    }
+  </style>
+</body>
+</html>
